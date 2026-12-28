@@ -1,0 +1,60 @@
+{
+  "productName": "Roshan",
+  "version": "1.0.0",
+  "identifier": "com.roshanplanner.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "روشان | برنامه‌ریز شخصی",
+        "width": 1420,
+        "height": 920,
+        "minWidth": 1050,
+        "minHeight": 720,
+        "center": true,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.png"
+    ],
+    "category": "Productivity",
+    "shortDescription": "Roshan personal planner",
+    "longDescription": "Roshan is a personal offline planner configured for Elia, with Persian as the initial language, tasks, habits, focus timer, weekly scheduling and automatic local saving.",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "displayLanguageSelector": false,
+        "languages": [
+          "English"
+        ],
+        "compression": "lzma",
+        "startMenuFolder": "Roshan",
+        "createDesktopShortcut": true
+      },
+      "webviewInstallMode": {
+        "type": "offlineInstaller"
+      }
+    },
+    "publisher": "Roshan",
+    "copyright": "Copyright © 2026 Roshan"
+  }
+}

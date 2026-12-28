@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>روشان | ROSHAN</title>
+<style>
+:root{--bg:#f6f5f2;--panel:#fff;--ink:#33343a;--muted:#888994;--line:#ece9e5;--pink:#e7c6ca;--pink2:#f6e8e9;--peach:#efd4c2;--sage:#d7dfd1;--purple:#ddd5e8;--accent:#c98793;--shadow:0 8px 26px #38302b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1440px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#efd8d8,#e6dfee);display:grid;place-items:center;font-size:23px}
+h1{font-size:20px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px}
+.header-actions{display:flex;gap:8px;align-items:center}.btn{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 14px;color:var(--ink)}.btn.primary{background:#c98793;color:#fff;border-color:#c98793}.btn:hover{filter:brightness(.98)}
+.layout{display:grid;grid-template-columns: minmax(0,1.8fr) minmax(280px,.85fr);gap:17px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.panel h2{font-size:15px;margin:0 0 15px}.topstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:17px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.stat .k{font-size:11px;color:var(--muted)}.stat .v{font-size:23px;font-weight:bold;margin:8px 0 3px}.stat .hint{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:9px 14px;border-radius:10px;background:#eeece9;color:#696a70}.tab.active{background:#e9cbd0;color:#663e47}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.section-head h2{margin:0}
+.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}
+.check{appearance:none;width:19px;height:19px;border:1.5px solid #d5c9c7;border-radius:6px;display:grid;place-items:center;flex:none;cursor:pointer}.check:checked{background:var(--accent);border-color:var(--accent)}.check:checked:after{content:"✓";color:white;font-size:13px}
+.task-name{flex:1}.done .task-name{text-decoration:line-through;color:#a6a6a6}.tag{font-size:10px;color:#98727a;background:#f7eeee;padding:5px 8px;border-radius:20px}
+.small-action{background:transparent;color:#aaa;font-size:18px;padding:3px 7px}.empty{color:var(--muted);text-align:center;padding:25px 8px;font-size:13px}
+.progressbar{height:9px;background:#f0eeec;border-radius:20px;overflow:hidden}.progressbar span{display:block;height:100%;background:var(--accent);border-radius:20px;transition:width .2s}
+.progressline{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:9px 0 7px}
+.chart{height:150px;display:flex;align-items:end;gap:7px;padding:10px 2px 0;border-bottom:1px solid var(--line)}.barwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:6px;min-width:0}.bar{width:min(24px,75%);background:#e8c9ce;border-radius:7px 7px 2px 2px;min-height:3px}.bar.today{background:#c98793}.barlabel{font-size:9px;color:var(--muted)}
+.month-controls{display:flex;align-items:center;gap:9px}.month-controls strong{min-width:125px;text-align:center}.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday,.day{display:grid;place-items:center;min-height:34px;font-size:11px}.weekday{color:var(--muted);font-weight:bold}.day{border-radius:9px;background:#faf9f7;border:1px solid transparent;cursor:pointer;position:relative}.day.out{opacity:.3}.day.selected{border-color:#c98793;background:#f9edef}.day.has{background:#f2e3e5}.day .dot{position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:#c98793}
+.habit-list{display:flex;flex-direction:column;gap:9px}.habit-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:11px}.habit-emoji{width:34px;height:34px;border-radius:11px;background:#f8efef;display:grid;place-items:center;font-size:18px}.habit-title{flex:1}.habit-meta{font-size:10px;color:var(--muted);margin-top:4px}
+.track-wrap{overflow-x:auto}.track{border-collapse:separate;border-spacing:4px;width:100%;min-width:560px}.track th{font-size:10px;color:var(--muted);font-weight:normal;padding:5px}.track td{height:30px;text-align:center;background:#faf8f6;border-radius:6px;font-size:11px}.track td:first-child{text-align:right;white-space:nowrap;padding:0 8px;background:#fff;position:sticky;right:0}.track input{accent-color:var(--accent);width:15px;height:15px}
+.sidebar{display:flex;flex-direction:column;gap:17px}.mood{display:flex;align-items:center;gap:14px}.mood-face{font-size:38px}.muted{color:var(--muted);font-size:11px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick button{background:#faf7f5;border:1px solid var(--line);border-radius:11px;padding:12px 8px;color:#68666a}
+.footer{text-align:center;color:#aaa;font-size:10px;padding:18px}
+.modal-bg{position:fixed;inset:0;background:#25232a66;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal-bg.show{display:flex}.modal{background:#fff;border-radius:18px;padding:22px;width:min(420px,100%);box-shadow:0 20px 70px #0002}.modal h3{margin:0 0 16px}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label{font-size:12px;color:#777}.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;outline-color:#c98793}.modal-actions{display:flex;gap:8px;margin-top:18px}
+#view-habits,#view-month{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.topstats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.app{padding:12px}.header-actions .btn:not(.primary){display:none}.panel{padding:14px}.topstats{gap:8px}.stat{padding:12px}.stat .v{font-size:20px}}
+
+/* Elia Planner Plus */
+.extra-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}
+.extra-tabs .tab{font-size:12px}
+.extra-view{display:none}
+.extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.extra-card{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff;min-width:0}
+.extra-card h3{font-size:13px;margin:0 0 10px}
+.field input,.field select,.field textarea{font:inherit}
+.field textarea{border:1px solid var(--line);border-radius:10px;padding:10px;min-height:70px;resize:vertical}
+.meta-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.meta-pill{font-size:10px;border-radius:20px;padding:4px 7px;background:#f4f0ef;color:#78666a}
+.priority-p1{background:#fbe5e5;color:#a33}.priority-p2{background:#fff0d9;color:#95600b}
+.priority-p3{background:#e8f1eb;color:#39734d}.priority-p4{background:#efeff2;color:#666}
+.extra-task{padding:10px 0;border-bottom:1px solid var(--line)}
+.extra-task:last-child{border:0}
+.extra-task-top{display:flex;align-items:center;gap:8px}
+.extra-task-top strong{flex:1;font-size:12px}
+.extra-task small{color:var(--muted)}
+.extra-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.extra-actions button,.mini-btn{border:1px solid var(--line);background:#faf8f6;border-radius:8px;padding:6px 9px;font-size:11px;color:var(--ink)}
+.timer{font-size:48px;font-weight:700;text-align:center;letter-spacing:2px;margin:14px 0;color:var(--accent);font-variant-numeric:tabular-nums}
+.timer-ring{width:190px;height:190px;border-radius:50%;border:8px solid var(--line);display:flex;flex-direction:column;justify-content:center;margin:15px auto}
+.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.week-day{background:#faf8f6;border:1px solid var(--line);border-radius:10px;padding:8px;min-height:110px}
+.week-day.today{border-color:#c98793;background:#fff8f8}
+.week-day strong{font-size:11px}.week-day .week-item{font-size:10px;padding:5px;margin-top:5px;border-radius:6px;background:#f1e4e6;overflow-wrap:anywhere}
+.goal-row{padding:11px;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.goal-row .progressbar{margin-top:8px}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quad{border-radius:12px;padding:12px;min-height:130px;background:#faf7f5;border:1px solid var(--line)}
+.quad h3{font-size:12px;margin:0 0 8px}
+.note-area{width:100%;min-height:190px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;line-height:1.9}
+@media(max-width:600px){.extra-grid{grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.matrix{grid-template-columns:1fr 1fr}.timer{font-size:40px}}
+
+
+/* Pro redesign: right-side vertical navigation and spacious dashboard */
+:root{--bg:#f5f4f1;--panel:#fff;--ink:#33343a;--muted:#888994;--line:#eae7e3;--accent:#c98793;--accent-soft:#f6e8e9;--soft:#faf7f5;--shadow:0 10px 30px #3028200b}
+body{background:var(--bg);color:var(--ink);font-size:14px;transition:background .2s,color .2s}
+.app{max-width:1500px;padding:24px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px;align-items:start}
+.layout>main{grid-column:2;min-width:0}
+.layout>.sidebar{grid-column:1;grid-row:1;position:sticky;top:16px;min-width:0}
+.side-nav{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px;margin-bottom:15px}
+.nav-caption{font-size:10px;color:var(--muted);padding:7px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:5px}
+.side-nav .tab{width:100%;display:flex;align-items:center;gap:11px;text-align:right;padding:12px 13px;border-radius:11px;background:transparent;color:var(--muted);font-size:12px;transition:.18s}
+.side-nav .tab:hover{background:var(--soft);color:var(--ink)}
+.side-nav .tab.active{background:var(--accent-soft);color:var(--accent);font-weight:bold}
+.side-nav .nav-icon{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:var(--soft);font-size:15px}
+.side-nav .tab.active .nav-icon{background:var(--panel)}
+.side-nav .nav-separator{height:1px;background:var(--line);margin:7px 4px}
+.sidebar>.panel{margin-bottom:13px}
+.panel{padding:21px;border-radius:18px;background:var(--panel);border-color:var(--line);box-shadow:var(--shadow)}
+.stat{background:var(--panel);border-color:var(--line)}
+.topstats{gap:13px}
+.task-tools{display:flex;gap:8px;margin:14px 0 5px}
+.task-tools input,.task-tools select{min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--panel);color:var(--ink)}
+.task-tools input{flex:1}
+.extra-view{display:none}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.theme-choice{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:9px 5px;font-size:11px}
+.theme-choice.selected{outline:2px solid var(--accent);border-color:transparent}
+.swatch{display:block;width:25px;height:25px;border-radius:50%;margin:0 auto 6px;border:2px solid #fff;box-shadow:0 0 0 1px #ddd}
+.sw-light{background:linear-gradient(135deg,#fff 50%,#eee9e4 50%)}.sw-dark{background:linear-gradient(135deg,#282a33 50%,#444653 50%)}
+.sw-rose{background:linear-gradient(135deg,#fff3f1 50%,#d99da4 50%)}.sw-lavender{background:linear-gradient(135deg,#f7f4ff 50%,#a99acb 50%)}
+.sw-ocean{background:linear-gradient(135deg,#f1f8fc 50%,#78a9c5 50%)}.sw-sage{background:linear-gradient(135deg,#f4f8f2 50%,#91ad91 50%)}
+.accent-options{display:flex;gap:12px;flex-wrap:wrap}
+.accent-options button{width:30px;height:30px;border-radius:50%;background:var(--sw);border:3px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
+.accent-options button.selected{box-shadow:0 0 0 2px var(--accent)}
+.setting-line{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.setting-line:last-child{border:0}
+.setting-line select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:7px;max-width:140px}
+.countdown-card{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--soft)}
+.countdown-days{min-width:62px;text-align:center;background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:8px;font-weight:bold}
+.countdown-card strong{flex:1}
+@media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr);gap:12px}.app{padding:14px}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.layout>main,.layout>.sidebar{grid-column:1;grid-row:auto}.layout>.sidebar{position:static;order:-1}.side-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.nav-caption{grid-column:1/-1}.side-nav .tab{justify-content:center;flex-direction:column;gap:4px;text-align:center;padding:8px 3px;font-size:10px}.side-nav .nav-icon{width:24px;height:24px}.sidebar>.panel{display:none}.settings-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.app{padding:9px}.topstats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}.task-tools{flex-direction:column}.side-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Theme palettes */
+body[data-theme="dark"]{--bg:#171920;--panel:#222630;--ink:#eef0f4;--muted:#a3a8b4;--line:#363b48;--soft:#2a2f3a;--accent-soft:#44313d;--shadow:0 10px 30px #0003}
+body[data-theme="rose"]{--bg:#fbf2f0;--panel:#fffaf9;--ink:#493b3d;--muted:#9a8184;--line:#f0dfdd;--soft:#fff1ef;--accent-soft:#f8e1e3}
+body[data-theme="lavender"]{--bg:#f5f2fa;--panel:#fff;--ink:#393447;--muted:#89839a;--line:#e8e1f1;--soft:#f7f3fc;--accent-soft:#eee7f8}
+body[data-theme="ocean"]{--bg:#eff5f8;--panel:#fff;--ink:#30414b;--muted:#7b909b;--line:#dce8ee;--soft:#f2f8fb;--accent-soft:#e1eff6}
+body[data-theme="sage"]{--bg:#f1f5ef;--panel:#fff;--ink:#354438;--muted:#829184;--line:#dfe8dc;--soft:#f5f8f3;--accent-soft:#e4eee1}
+body.large-font{font-size:16px}body.small-font{font-size:13px}
+body.compact .panel{padding:14px}body.compact .task{padding:8px 0}
+body.slim-nav .layout{grid-template-columns:190px minmax(0,1fr)}
+
+
+/* Dark theme: every surface follows the dark palette; readable contrast */
+body[data-theme="dark"]{
+ --bg:#111319;--panel:#1d222c;--ink:#f3f5fa;--muted:#c0c6d2;--line:#3a4250;
+ --soft:#252c38;--accent:#e49aa9;--accent-soft:#49313c;--shadow:0 10px 30px #0006;
+ color:var(--ink);
+}
+body[data-theme="dark"] .panel,
+body[data-theme="dark"] .stat,
+body[data-theme="dark"] .extra-card,
+body[data-theme="dark"] .side-nav,
+body[data-theme="dark"] .goal-row,
+body[data-theme="dark"] .quad,
+body[data-theme="dark"] .week-day,
+body[data-theme="dark"] .countdown-card,
+body[data-theme="dark"] .month-grid .day,
+body[data-theme="dark"] .track-wrap,
+body[data-theme="dark"] .track,
+body[data-theme="dark"] .task,
+body[data-theme="dark"] .habit-row,
+body[data-theme="dark"] .home-progress{
+ background-color:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+body[data-theme="dark"] .day.out{background:#181d26!important}
+body[data-theme="dark"] .day.selected{background:#49313c!important;color:#fff!important}
+body[data-theme="dark"] .day.has{box-shadow:inset 0 0 0 1px #e49aa9}
+body[data-theme="dark"] .btn,
+body[data-theme="dark"] .mini-btn,
+body[data-theme="dark"] .extra-actions button,
+body[data-theme="dark"] .task-tools input,
+body[data-theme="dark"] .task-tools select,
+body[data-theme="dark"] .setting-line select,
+body[data-theme="dark"] .field input,
+body[data-theme="dark"] .field select,
+body[data-theme="dark"] .field textarea,
+body[data-theme="dark"] .note-area,
+body[data-theme="dark"] input:not([type="checkbox"]),
+body[data-theme="dark"] select,
+body[data-theme="dark"] textarea{
+ background-color:#252c38!important;color:#f3f5fa!important;border-color:#485263!important;
+}
+body[data-theme="dark"] .btn.primary{background:#a96578!important;color:#fff!important;border-color:#a96578!important}
+body[data-theme="dark"] .muted,
+body[data-theme="dark"] .sub,
+body[data-theme="dark"] .stat .k,
+body[data-theme="dark"] .stat .hint,
+body[data-theme="dark"] .task small,
+body[data-theme="dark"] .setting-line,
+body[data-theme="dark"] .nav-caption,
+body[data-theme="dark"] .habit-meta,
+body[data-theme="dark"] .barlabel{color:#c0c6d2!important}
+body[data-theme="dark"] h1,body[data-theme="dark"] h2,body[data-theme="dark"] h3,
+body[data-theme="dark"] strong,body[data-theme="dark"] label,
+body[data-theme="dark"] .task-name,body[data-theme="dark"] .habit-title,
+body[data-theme="dark"] .day,body[data-theme="dark"] .weekday,
+body[data-theme="dark"] .track th,body[data-theme="dark"] .track td{
+ color:#f3f5fa!important;
+}
+body[data-theme="dark"] .meta-pill{background:#343c49!important;color:#f1dce2!important}
+body[data-theme="dark"] .priority-p1{background:#522f38!important;color:#ffdce2!important}
+body[data-theme="dark"] .priority-p2{background:#51412b!important;color:#ffe7bd!important}
+body[data-theme="dark"] .priority-p3{background:#294637!important;color:#d4f4df!important}
+body[data-theme="dark"] .priority-p4{background:#39404b!important;color:#e5e9ef!important}
+body[data-theme="dark"] .side-nav .tab{color:#c0c6d2!important}
+body[data-theme="dark"] .side-nav .tab.active{background:#49313c!important;color:#ffdce4!important}
+body[data-theme="dark"] .theme-choice{background:#252c38!important;color:#f3f5fa!important;border-color:#485263!important}
+body[data-theme="dark"] .swatch{border-color:#252c38}
+body[data-theme="dark"] .progressbar{background:#39404b}
+body[data-theme="dark"] .bar-stack{background:#303846}
+body[data-theme="dark"] .extra-view .empty{color:#c0c6d2}
+
+
+.home-progress{margin-top:22px;padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--soft)}
+.home-progress .section-head{margin-bottom:8px}
+.chart{height:190px;display:flex;align-items:flex-end;justify-content:space-around;gap:12px;padding:16px 8px 4px;border-bottom:1px solid var(--line)}
+.barwrap{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
+.bar-stack{height:135px;width:min(34px,75%);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border-radius:8px 8px 3px 3px;background:var(--line)}
+.bar-segment{width:100%;min-height:0;transition:height .25s}
+.task-segment{background:#c98793}.habit-segment{background:#7d9d89}
+.barlabel{font-size:10px;color:var(--muted)}
+.bar-value{font-size:10px;color:var(--ink);font-weight:bold}
+.chart-legend{display:flex;justify-content:center;gap:18px;font-size:11px;color:var(--muted);margin-top:8px}
+.chart-legend span:first-child{color:#c98793}.chart-legend span:last-child{color:#7d9d89}
+
+
+
+/* ===== Final readability pass: true dark surfaces across every component ===== */
+body[data-theme="dark"]{color-scheme:dark;--bg:#111319;--panel:#1b2029;--ink:#f4f6fb;--muted:#c0c8d5;--line:#3a4351;--soft:#242b36;--accent:#e49aa9;--accent-soft:#49313c;--shadow:0 12px 32px #0007;background:var(--bg);color:var(--ink)}
+body[data-theme="dark"] .app,
+body[data-theme="dark"] main,
+body[data-theme="dark"] aside,
+body[data-theme="dark"] header{background:transparent;color:var(--ink)}
+body[data-theme="dark"] .panel,
+body[data-theme="dark"] .stat,
+body[data-theme="dark"] .extra-card,
+body[data-theme="dark"] .side-nav,
+body[data-theme="dark"] .goal-row,
+body[data-theme="dark"] .quad,
+body[data-theme="dark"] .week-day,
+body[data-theme="dark"] .countdown-card,
+body[data-theme="dark"] .month-grid .day,
+body[data-theme="dark"] .track-wrap,
+body[data-theme="dark"] .track,
+body[data-theme="dark"] .track tbody,
+body[data-theme="dark"] .track tr,
+body[data-theme="dark"] .track th,
+body[data-theme="dark"] .track td,
+body[data-theme="dark"] .track td:first-child,
+body[data-theme="dark"] .task,
+body[data-theme="dark"] .habit-row,
+body[data-theme="dark"] .home-progress,
+body[data-theme="dark"] .modal,
+body[data-theme="dark"] .quick button,
+body[data-theme="dark"] .habit-emoji,
+body[data-theme="dark"] .timer-ring,
+body[data-theme="dark"] .theme-choice,
+body[data-theme="dark"] .week-item,
+body[data-theme="dark"] .day,
+body[data-theme="dark"] .weekday{
+ background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important;
+}
+body[data-theme="dark"] .track td,
+body[data-theme="dark"] .track th{background:#242b36!important;color:#f4f6fb!important}
+body[data-theme="dark"] .track td:first-child{background:#1b2029!important;color:#f4f6fb!important;z-index:1}
+body[data-theme="dark"] .track input[type="checkbox"]{
+ appearance:none;-webkit-appearance:none;width:17px;height:17px;margin:0;vertical-align:middle;
+ display:inline-grid;place-content:center;background:#111720!important;border:1px solid #778397!important;
+ border-radius:4px;accent-color:transparent;cursor:pointer;
+}
+body[data-theme="dark"] .track input[type="checkbox"]::before{content:"✓";font-size:12px;font-weight:bold;color:#fff;transform:scale(0);line-height:1}
+body[data-theme="dark"] .track input[type="checkbox"]:checked{background:#bd7889!important;border-color:#e6a3b2!important}
+body[data-theme="dark"] .track input[type="checkbox"]:checked::before{transform:scale(1)}
+body[data-theme="dark"] .day.out{background:#161b23!important;color:#737e8e!important}
+body[data-theme="dark"] .day.selected{background:#563541!important;color:#fff!important;border-color:#e49aa9!important}
+body[data-theme="dark"] .day.has{box-shadow:inset 0 0 0 1px #e49aa9}
+body[data-theme="dark"] .btn,
+body[data-theme="dark"] .mini-btn,
+body[data-theme="dark"] .extra-actions button,
+body[data-theme="dark"] .task-tools input,
+body[data-theme="dark"] .task-tools select,
+body[data-theme="dark"] .setting-line select,
+body[data-theme="dark"] .field input,
+body[data-theme="dark"] .field select,
+body[data-theme="dark"] .field textarea,
+body[data-theme="dark"] .note-area,
+body[data-theme="dark"] input:not([type="checkbox"]),
+body[data-theme="dark"] select,
+body[data-theme="dark"] textarea{
+ background:#242b36!important;color:#f4f6fb!important;border-color:#4a5667!important;
+}
+body[data-theme="dark"] input::placeholder,
+body[data-theme="dark"] textarea::placeholder{color:#aeb8c7!important;opacity:1}
+body[data-theme="dark"] select option{background:#242b36;color:#f4f6fb}
+body[data-theme="dark"] .btn.primary{background:#a96578!important;color:#fff!important;border-color:#bd7889!important}
+body[data-theme="dark"] .muted,
+body[data-theme="dark"] .sub,
+body[data-theme="dark"] .stat .k,
+body[data-theme="dark"] .stat .hint,
+body[data-theme="dark"] .task small,
+body[data-theme="dark"] .setting-line,
+body[data-theme="dark"] .nav-caption,
+body[data-theme="dark"] .habit-meta,
+body[data-theme="dark"] .barlabel,
+body[data-theme="dark"] .footer,
+body[data-theme="dark"] .field label,
+body[data-theme="dark"] .empty{color:#c0c8d5!important}
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3,
+body[data-theme="dark"] strong,
+body[data-theme="dark"] label,
+body[data-theme="dark"] .task-name,
+body[data-theme="dark"] .habit-title,
+body[data-theme="dark"] .day,
+body[data-theme="dark"] .weekday,
+body[data-theme="dark"] .track th,
+body[data-theme="dark"] .track td,
+body[data-theme="dark"] .small-action,
+body[data-theme="dark"] .timer{color:#f4f6fb!important}
+body[data-theme="dark"] .tag,
+body[data-theme="dark"] .meta-pill{background:#343e4c!important;color:#f4dce3!important}
+body[data-theme="dark"] .priority-p1{background:#522f38!important;color:#ffdce2!important}
+body[data-theme="dark"] .priority-p2{background:#51412b!important;color:#ffe7bd!important}
+body[data-theme="dark"] .priority-p3{background:#294637!important;color:#d4f4df!important}
+body[data-theme="dark"] .priority-p4{background:#39404b!important;color:#e5e9ef!important}
+body[data-theme="dark"] .side-nav .tab{color:#cbd2de!important}
+body[data-theme="dark"] .side-nav .tab:hover{background:#2b3340!important;color:#fff!important}
+body[data-theme="dark"] .side-nav .tab.active{background:#49313c!important;color:#ffe4eb!important}
+body[data-theme="dark"] .side-nav .nav-icon{background:#303846!important}
+body[data-theme="dark"] .small-action{color:#c0c8d5!important}
+body[data-theme="dark"] .timer-ring{border-color:#515c6b!important}
+body[data-theme="dark"] .progressbar{background:#394453!important}
+body[data-theme="dark"] .bar-stack{background:#303a49!important}
+body[data-theme="dark"] .chart-legend{color:#c0c8d5!important}
+body[data-theme="dark"] .chart-legend span:first-child{color:#ef9cac!important}
+body[data-theme="dark"] .chart-legend span:last-child{color:#9fc6a9!important}
+body[data-theme="dark"] .modal-bg{background:#080a0fcc!important}
+body[data-theme="dark"] .modal{box-shadow:0 20px 70px #0009}
+body[data-theme="dark"] .countdown-days{background:#49313c!important;color:#ffe4eb!important}
+body[data-theme="dark"] .week-day.today{background:#30242e!important;border-color:#bd7889!important}
+body[data-theme="dark"] .week-day .week-item{background:#34303e!important;color:#f4eaf0!important}
+body[data-theme="dark"] .bar-value{color:#f4f6fb!important}
+body[data-theme="dark"] .swatch{border-color:#242b36!important}
+body[data-theme="dark"] :focus-visible{outline:2px solid #efb2c0!important;outline-offset:2px}
+
+
+/* ROSHAN desktop application polish + accessible theme tokens */
+:root{--accent:#d77b91;--done-bg:color-mix(in srgb,var(--accent) 18%,var(--panel));--field-bg:var(--panel);--field-ink:var(--ink);--calendar-cell:var(--soft);--table-cell:var(--soft);--table-head:var(--panel);--muted-strong:var(--muted)}
+body{font-family:Tahoma,"Segoe UI",sans-serif;min-width:860px}
+.app{max-width:1600px}
+.task.done{background:var(--done-bg);border-radius:11px;padding-inline:10px;margin:3px 0;color:var(--ink)}
+.task.done .task-name{color:var(--ink);text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:1.5px}
+.track td{background:var(--table-cell);color:var(--ink)}.track td:first-child{background:var(--table-head);color:var(--ink)}
+.track th{color:var(--muted)}.track input{accent-color:var(--accent)}
+.day{background:var(--calendar-cell);color:var(--ink)}
+input,select,textarea{background:var(--field-bg);color:var(--field-ink);border-color:var(--line)}
+button{color:var(--ink)}
+.save-state{font-size:11px;color:var(--muted);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.theme-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+.accent-options{display:grid;grid-template-columns:repeat(6,30px);gap:12px;align-items:center}
+.accent-options button{cursor:pointer;transition:transform .15s}.accent-options button:hover{transform:scale(1.13)}
+.sw-midnight{background:linear-gradient(135deg,#171b2a 50%,#59658c 50%)}.sw-graphite{background:linear-gradient(135deg,#25282d 50%,#8d929a 50%)}.sw-mint{background:linear-gradient(135deg,#effbf7 50%,#6dbca5 50%)}.sw-sand{background:linear-gradient(135deg,#faf3e6 50%,#c9a878 50%)}.sw-contrast{background:linear-gradient(135deg,#000 50%,#fff 50%)}
+.welcome-screen{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:24px;min-width:360px}
+.welcome-screen[hidden]{display:none}
+.welcome-card{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:0 24px 80px #0002;text-align:start}
+.welcome-mark{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:30px;margin-bottom:20px}
+.welcome-eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:bold}
+.welcome-card h1{font-size:24px;margin:12px 0}.welcome-card p{color:var(--muted);line-height:1.9;font-size:13px}
+.welcome-card .field{display:flex;flex-direction:column;gap:8px;margin:18px 0}.welcome-card .field span{font-size:12px;color:var(--muted)}
+.welcome-card input,.welcome-card select{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--field-bg);color:var(--field-ink)}
+.welcome-start{width:100%;margin-top:8px;padding:13px}.welcome-foot{margin-top:16px;text-align:center;color:var(--muted);font-size:10px}
+.autosave-hint{margin-top:8px;text-align:end;color:var(--muted);font-size:10px}
+.week-day{background:var(--soft);border-color:var(--line)}.week-day.today{background:var(--accent-soft);border-color:var(--accent)}
+.week-entry{font-size:10px;padding:7px;margin-top:5px;border-radius:7px;background:var(--accent-soft);color:var(--ink);overflow-wrap:anywhere;position:relative}
+.week-entry .entry-time{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.week-entry .entry-delete{float:left;background:transparent;color:var(--muted);padding:0 3px;font-size:13px}
+.modal{background:var(--panel);color:var(--ink)}.modal .field input,.modal .field select,.modal .field textarea{background:var(--field-bg);color:var(--field-ink)}
+body[data-theme="dark"],body[data-theme="midnight"],body[data-theme="graphite"]{color-scheme:dark}
+body[data-theme="dark"] .panel,body[data-theme="dark"] .extra-card,body[data-theme="dark"] .stat,body[data-theme="dark"] .side-nav,body[data-theme="dark"] .modal,body[data-theme="dark"] .welcome-card,
+body[data-theme="midnight"] .panel,body[data-theme="midnight"] .extra-card,body[data-theme="midnight"] .stat,body[data-theme="midnight"] .side-nav,body[data-theme="midnight"] .modal,body[data-theme="midnight"] .welcome-card,
+body[data-theme="graphite"] .panel,body[data-theme="graphite"] .extra-card,body[data-theme="graphite"] .stat,body[data-theme="graphite"] .side-nav,body[data-theme="graphite"] .modal,body[data-theme="graphite"] .welcome-card{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important}
+body[data-theme="dark"] .track td,body[data-theme="midnight"] .track td,body[data-theme="graphite"] .track td{background:var(--table-cell)!important;color:var(--ink)!important}
+body[data-theme="dark"] .track td:first-child,body[data-theme="midnight"] .track td:first-child,body[data-theme="graphite"] .track td:first-child{background:var(--table-head)!important;color:var(--ink)!important}
+body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea,body[data-theme="midnight"] input,body[data-theme="midnight"] select,body[data-theme="midnight"] textarea,body[data-theme="graphite"] input,body[data-theme="graphite"] select,body[data-theme="graphite"] textarea{background:var(--field-bg)!important;color:var(--field-ink)!important;border-color:var(--line)!important}
+body[data-theme="dark"] .extra-actions button,body[data-theme="dark"] .mini-btn,body[data-theme="dark"] .quick button,body[data-theme="midnight"] .extra-actions button,body[data-theme="midnight"] .mini-btn,body[data-theme="midnight"] .quick button,body[data-theme="graphite"] .extra-actions button,body[data-theme="graphite"] .mini-btn,body[data-theme="graphite"] .quick button{background:var(--soft)!important;color:var(--ink)!important;border-color:var(--line)!important}
+body[data-theme="highcontrast"]{color-scheme:dark}
+body[data-theme="highcontrast"] .panel,body[data-theme="highcontrast"] .extra-card,body[data-theme="highcontrast"] .stat,body[data-theme="highcontrast"] .side-nav,body[data-theme="highcontrast"] .modal,body[data-theme="highcontrast"] .welcome-card{border-width:2px}
+body.lang-en{font-family:"Segoe UI",Arial,sans-serif}
+body.lang-en .side-nav .tab{text-align:left}
+body.lang-en .section-head,body.lang-en .task,body.lang-en .habit-row{direction:ltr}
+body.lang-en .task-tools,body.lang-en .setting-line,body.lang-en .quick{direction:ltr}
+body.lang-en .task-tools input{text-align:left}
+@media(max-width:900px){body{min-width:360px}.welcome-card{padding:24px}}
+
+
+/* Theme-safe desktop controls */
+body .panel,body .extra-card,body .stat,body .side-nav,body .modal,body .welcome-card{background:var(--panel);color:var(--ink);border-color:var(--line)}
+body{background:var(--bg);color:var(--ink)}
+body .tabs .tab,body .extra-tabs .tab{background:var(--soft);color:var(--muted)}body .tabs .tab.active,body .extra-tabs .tab.active{background:var(--accent-soft);color:var(--ink)}
+body .quick button,body .extra-actions button,body .mini-btn,body .week-item,body .quad,body .goal-row,body .countdown-card{background:var(--soft);color:var(--ink);border-color:var(--line)}
+body .tag,body .meta-pill{background:var(--accent-soft);color:var(--ink)}body .progressbar{background:var(--soft)}
+body .day,body .week-day{background:var(--calendar-cell);color:var(--ink);border-color:var(--line)}body .day.selected,body .day.has{background:var(--accent-soft);color:var(--ink)}
+body .track td{background:var(--table-cell);color:var(--ink)}body .track td:first-child{background:var(--table-head);color:var(--ink)}
+body input,body select,body textarea{background:var(--field-bg);color:var(--field-ink);border-color:var(--line)}body input::placeholder,body textarea::placeholder{color:var(--muted)}
+body .task.done{background:var(--done-bg);border-radius:11px;padding-inline:10px;margin:3px 0;color:var(--ink)}body .task.done .task-name{color:var(--ink);text-decoration:line-through;text-decoration-color:var(--accent)}
+body .week-day.today{background:var(--accent-soft);border-color:var(--accent)}body .week-entry{background:var(--accent-soft);color:var(--ink)}
+
+
+body .check:checked{background:var(--accent);border-color:var(--accent)}body .progressbar span{background:var(--accent)}body .track input{accent-color:var(--accent)}
+body .track td:has(input[type=checkbox]:checked){background:var(--done-bg)!important}
+
+/* Final contrast pass for Roshan themes, form labels, and Windows WebView controls */
+body .field label,body .setting-line,body .nav-caption,body .weekday,body .month-controls,
+body .stat .k,body .stat .hint,body .progressline,body .barlabel,body .bar-value,
+body .habit-meta,body .section-head .muted,body .welcome-card .field span{color:var(--muted)}
+body .field input,body .field select,body .field textarea,body input,body select,body textarea{background:var(--field-bg)!important;color:var(--field-ink)!important;border-color:var(--line)!important}
+body input::placeholder,body textarea::placeholder{color:var(--muted)!important;opacity:1}
+body option{background:var(--panel);color:var(--ink)}
+body .track th,body .track td,body .track td:first-child{background:var(--table-cell);color:var(--ink);border-color:var(--line)}
+body .track td:first-child{background:var(--table-head)}
+body .track input[type=checkbox]{accent-color:var(--accent)}
+body .track td:has(input[type=checkbox]:checked){background:var(--done-bg)!important}
+body .modal .field label{color:var(--muted)}
+body .btn,body button{color:var(--ink)}
+body .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+body .side-nav .tab.active{background:var(--accent-soft);color:var(--ink)}
+body :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">✿</div><div><h1 id="brandTitle">روشان</h1><div class="sub" id="todayLine">برنامه‌ریزی آرام، قدم‌به‌قدم</div></div></div>
+ <div class="header-actions"><span class="save-state" id="saveState">● ذخیره خودکار فعال است</span><button class="btn primary" onclick="openModal('task')">＋ کار جدید</button></div>
+</header>
+<div class="topstats">
+ <div class="stat"><div class="k">پیشرفت امروز</div><div class="v" id="todayPct">۰٪</div><div class="hint">از کارها و عادت‌ها</div></div>
+ <div class="stat"><div class="k">کارهای انجام‌شده</div><div class="v" id="doneCount">۰</div><div class="hint">امروز</div></div>
+ <div class="stat"><div class="k">عادت‌های فعال</div><div class="v" id="habitCount">۰</div><div class="hint">در برنامه تو</div></div>
+ <div class="stat"><div class="k">روزهای پیگیری</div><div class="v" id="trackedDays">۰</div><div class="hint">روز دارای ثبت</div></div>
+</div>
+<div class="layout">
+ <main>
+  <div class="tabs" id="baseTabs" style="display:none"></div>
+  <section id="view-today" class="panel">
+   <div class="section-head"><div><h2>کارهای امروز ✨</h2><div class="muted" id="todayDate"></div></div><button class="btn" onclick="openModal('task')">＋ افزودن</button></div>
+   <div class="progressline"><span>پیشرفت کارهای امروز</span><strong id="taskPct">۰٪</strong></div><div class="progressbar"><span id="taskBar" style="width:0%"></span></div>
+
+   <div class="task-tools"><input id="taskSearch" placeholder="جست‌وجوی کارها..." oninput="renderTaskList()"><select id="taskFilter" onchange="renderTaskList()"><option value="all">همه کارها</option><option value="open">انجام‌نشده</option><option value="done">انجام‌شده</option><option value="late">عقب‌افتاده</option></select></div>
+   <div id="taskList"></div>
+   <div class="section-head" style="margin-top:23px"><h2>عادت‌های امروز 🌱</h2><button class="btn" onclick="openModal('habit')">＋ عادت جدید</button></div>
+   <div id="todayHabits"></div>
+   <div class="home-progress"><div class="section-head"><div><h2>نمودار پیشرفت هفتگی 📈</h2><div class="muted">ترکیب کارهای تکمیل‌شده و عادت‌های ثبت‌شده</div></div><strong id="weeklyAverage">۰٪ میانگین</strong></div><div id="chart" class="chart"></div><div id="chartLegend" class="chart-legend"><span>● کارها</span><span>● عادت‌ها</span></div></div>
+  </section>
+  <section id="view-habits" class="panel">
+   <div class="section-head"><div><h2>عادت‌های من 🌿</h2><div class="muted">عادت‌های کوچک، نتیجه‌های بزرگ</div></div><button class="btn primary" onclick="openModal('habit')">＋ عادت جدید</button></div>
+   <div id="habitList" class="habit-list"></div>
+  </section>
+  <section id="view-month" class="panel">
+   <div class="section-head"><h2>پیگیری ماهانه عادت‌ها</h2><div class="month-controls"><button class="btn" onclick="changeMonth(-1)">‹</button><strong id="monthTitle"></strong><button class="btn" onclick="changeMonth(1)">›</button></div></div>
+   <div class="muted" style="margin-bottom:12px">برای ثبت انجام هر عادت، مربع همان روز را علامت بزن.</div>
+   <div class="track-wrap" id="monthTrack"></div>
+  </section>
+
+  <div class="extra-tabs" id="extraTabs" style="display:none"></div>
+  <section id="view-week" class="panel extra-view">
+   <div class="section-head"><div><h2>برنامه هفتگی</h2><div class="muted">کارهای هر روز و موعدهای پیش رو</div></div><div class="extra-actions"><button class="btn" onclick="openModal('task')">＋ کار جدید</button><button class="btn primary" onclick="openPlanModal()">＋ برنامه دستی</button></div></div>
+   <div id="weekGrid" class="week-grid"></div>
+  </section>
+  <section id="view-matrix" class="panel extra-view">
+   <div class="section-head"><div><h2>ماتریس آیزنهاور</h2><div class="muted">اول مهم‌ها، بعد فوری‌ها</div></div></div>
+   <div id="matrixGrid" class="matrix"></div>
+  </section>
+  <section id="view-focus" class="panel extra-view">
+   <div class="section-head"><div><h2>اتاق تمرکز</h2><div class="muted">چرخه تمرکز و استراحت به سبک پومودورو</div></div></div>
+   <div class="extra-card" style="text-align:center">
+    <div class="muted" id="focusMode">جلسه تمرکز</div>
+    <div class="timer-ring"><div class="timer" id="timerDisplay">25:00</div><div class="muted" id="focusStatus">آماده‌ای؟</div></div>
+    <div class="timer-controls"><button class="btn primary" id="timerStart" onclick="startTimer()">شروع</button><button class="btn" onclick="pauseTimer()">مکث</button><button class="btn" onclick="resetTimer()">بازنشانی</button><button class="btn" onclick="switchTimerMode()">استراحت</button></div>
+    <div class="muted" style="margin-top:12px">جلسه‌های تکمیل‌شده: <strong id="focusSessions">۰</strong> · دقیقه تمرکز: <strong id="focusMinutes">۰</strong></div>
+   </div>
+   <div class="extra-card" style="margin-top:12px"><h3>نکته تمرکز</h3><div class="muted">یک کار مشخص انتخاب کن، اعلان‌های مزاحم را ببند و تا پایان زمان فقط روی همان کار بمان.</div></div>
+  </section>
+  <section id="view-goals" class="panel extra-view">
+   <div class="section-head"><div><h2>اهداف من 🏆</h2><div class="muted">هدف بزرگ را به قدم‌های قابل انجام تبدیل کن.</div></div><button class="btn primary" onclick="addGoal()">＋ هدف جدید</button></div>
+   <div id="goalList"></div>
+  </section>
+  <section id="view-notes" class="panel extra-view">
+   <div class="section-head"><div><h2>دفترچه روزانه 📝</h2><div class="muted">فکرها، اتفاق‌ها و چیزهایی که امروز یاد گرفتی.</div></div><span class="muted" id="noteDate"></span></div>
+   <textarea class="note-area" id="dailyNote" placeholder="امروز چه چیزی در ذهنت می‌گذرد؟" oninput="queueDailyNoteSave()"></textarea>
+   <div class="autosave-hint" id="noteSaveHint">یادداشت به‌صورت خودکار ذخیره می‌شود.</div>
+  </section>
+
+  <section id="view-countdown" class="panel extra-view">
+   <div class="section-head"><div><h2>شمارش معکوس 🎉</h2><div class="muted">اتفاق‌های مهم و روزهای باقی‌مانده</div></div><button class="btn primary" onclick="addCountdown()">＋ مناسبت جدید</button></div>
+   <div id="countdownList"></div>
+  </section>
+  <section id="view-settings" class="panel extra-view">
+   <div class="section-head"><div><h2>تنظیمات برنامه ⚙️</h2><div class="muted">ظاهر و رفتار پلنر را مطابق سلیقه‌ات تغییر بده.</div></div></div>
+   <div class="settings-grid">
+    <div class="extra-card"><h3>پوسته برنامه</h3><div class="theme-options" id="themeOptions">
+     <button class="theme-choice" data-theme="light"><i class="swatch sw-light"></i> روشن</button>
+     <button class="theme-choice" data-theme="dark"><i class="swatch sw-dark"></i> تاریک</button>
+     <button class="theme-choice" data-theme="rose"><i class="swatch sw-rose"></i> رزگلد</button>
+     <button class="theme-choice" data-theme="lavender"><i class="swatch sw-lavender"></i> یاسی</button>
+     <button class="theme-choice" data-theme="ocean"><i class="swatch sw-ocean"></i> اقیانوسی</button>
+     <button class="theme-choice" data-theme="sage"><i class="swatch sw-sage"></i> سبز ملایم</button>
+     <button class="theme-choice" data-theme="midnight"><i class="swatch sw-midnight"></i> نیمه‌شب</button>
+     <button class="theme-choice" data-theme="graphite"><i class="swatch sw-graphite"></i> گرافیتی</button>
+     <button class="theme-choice" data-theme="mint"><i class="swatch sw-mint"></i> نعنایی</button>
+     <button class="theme-choice" data-theme="sand"><i class="swatch sw-sand"></i> شنی</button>
+     <button class="theme-choice" data-theme="highcontrast"><i class="swatch sw-contrast"></i> کنتراست بالا</button>
+    </div></div>
+    <div class="extra-card"><h3>رنگ کارهای انجام‌شده</h3><div class="accent-options" id="accentOptions">
+     <button aria-label="صورتی" title="صورتی" data-accent="#d77b91" style="--sw:#d77b91"></button><button aria-label="رزگلد" title="رزگلد" data-accent="#bd7a72" style="--sw:#bd7a72"></button><button aria-label="بنفش" title="بنفش" data-accent="#9b82d4" style="--sw:#9b82d4"></button><button aria-label="یاسی" title="یاسی" data-accent="#b49bd0" style="--sw:#b49bd0"></button><button aria-label="آبی" title="آبی" data-accent="#4f99ca" style="--sw:#4f99ca"></button><button aria-label="فیروزه‌ای" title="فیروزه‌ای" data-accent="#37a99c" style="--sw:#37a99c"></button><button aria-label="سبز" title="سبز" data-accent="#68a477" style="--sw:#68a477"></button><button aria-label="زیتونی" title="زیتونی" data-accent="#9a9a52" style="--sw:#9a9a52"></button><button aria-label="نارنجی" title="نارنجی" data-accent="#dc9252" style="--sw:#dc9252"></button><button aria-label="کهربایی" title="کهربایی" data-accent="#c39a38" style="--sw:#c39a38"></button><button aria-label="قرمز" title="قرمز" data-accent="#d45d5d" style="--sw:#d45d5d"></button><button aria-label="خاکستری" title="خاکستری" data-accent="#87919e" style="--sw:#87919e"></button>
+    </div><div class="muted" style="margin-top:8px">پس‌زمینه کارها و عادت‌هایی که تیک می‌زنی با این رنگ مشخص می‌شود.</div></div>
+    <div class="extra-card"><h3>زبان و حساب کاربری</h3>
+     <label class="setting-line">زبان برنامه <select id="languageSetting" onchange="setAppLanguage(this.value)"><option value="fa">فارسی</option><option value="en">English</option></select></label>
+     <label class="setting-line">نام نمایشی <input id="displayNameSetting" maxlength="40" placeholder="نام شما" onchange="setDisplayName(this.value)"></label>
+    </div>
+    <div class="extra-card"><h3>نمایش و چیدمان</h3>
+     <label class="setting-line">اندازه نوشته <select id="fontSetting" onchange="setFontSize(this.value)"><option value="small">کوچک</option><option value="normal">معمولی</option><option value="large">بزرگ</option></select></label>
+     <label class="setting-line">فاصله کارت‌ها <select id="densitySetting" onchange="setDensity(this.value)"><option value="comfortable">راحت</option><option value="compact">فشرده</option></select></label>
+     <label class="setting-line">نوار کناری <select id="sidebarSetting" onchange="setSidebarMode(this.value)"><option value="wide">کامل</option><option value="slim">باریک</option></select></label>
+    </div>
+    <div class="extra-card"><h3>تمرکز و صدای هشدار</h3>
+     <label class="setting-line">مدت تمرکز <select id="focusSetting" onchange="setFocusDuration(this.value)"><option value="5">۵ دقیقه</option><option value="15">۱۵ دقیقه</option><option value="25">۲۵ دقیقه</option><option value="30">۳۰ دقیقه</option><option value="45">۴۵ دقیقه</option><option value="50">۵۰ دقیقه</option><option value="60">۱ ساعت</option><option value="120">۲ ساعت</option></select></label>
+     <label class="setting-line">استراحت کوتاه <select id="breakSetting" onchange="setBreakDuration(this.value)"><option value="5">۵ دقیقه</option><option value="10">۱۰ دقیقه</option><option value="15">۱۵ دقیقه</option></select></label>
+     <label class="setting-line">صدای پایان تمرکز <select id="alarmSetting" onchange="setAlarmSound(this.value)"><option value="soft">زنگ ملایم</option><option value="bells">ناقوس</option><option value="digital">دیجیتال</option><option value="piano">پیانو</option><option value="none">بدون صدا</option></select></label>
+     <div class="extra-actions"><button onclick="testAlarm()">پخش صدای آزمایشی</button><button onclick="resetAppearance()">بازنشانی ظاهر</button></div>
+    </div>
+   </div>
+   <div class="extra-card" style="margin-top:12px"><h3>درباره ذخیره‌سازی</h3><div class="muted" style="line-height:2">اطلاعات به‌صورت خودکار در پوشه داده‌های اختصاصی برنامه روی همین دستگاه ذخیره می‌شوند. هنگام حذف برنامه، اطلاعات شخصی کاربر به‌صورت پیش‌فرض باقی می‌ماند.</div></div>
+  </section>
+  <section id="view-stats" class="panel extra-view">
+   <div class="section-head"><div><h2>گزارش عملکرد 📊</h2><div class="muted">مروری بر پیشرفت و عادت‌ها</div></div></div>
+   <div id="statsGrid" class="extra-grid"></div>
+   <div class="extra-card" style="margin-top:12px"><h3>کارهای اخیر انجام‌شده</h3><div id="completedArchive"></div></div>
+   <div class="extra-card" style="margin-top:12px">
+    <div class="section-head"><div><h3>مرور هفتگی 🌿</h3><div class="muted">یک جمع‌بندی کوتاه از هفته‌ات؛ برای هفته بعد بهتر برنامه‌ریزی کن.</div></div><span class="meta-pill" id="reviewWeekLabel"></span></div>
+    <div id="weeklyReviewStats" class="extra-grid"></div>
+    <div class="field"><label for="weeklyReflection">این هفته چه چیزی خوب پیش رفت و هفته بعد چه چیزی را بهتر می‌کنی؟</label><textarea id="weeklyReflection" rows="4" placeholder="چند خط برای خودت بنویس..." oninput="data.weeklyReviews[key(currentWeekRange().start)]=this.value"></textarea></div>
+    <div class="autosave-hint">مرور هفتگی نیز به‌صورت خودکار ذخیره می‌شود.</div>
+   </div>
+  </section>
+ </main>
+ <aside class="sidebar"><nav class="side-nav" id="sideNav"><div class="nav-caption">فضای شخصی</div></nav>
+  <section class="panel">
+   <h2>حال و هوای امروزت</h2><div class="mood"><div class="mood-face" id="moodFace">🙂</div><div><strong id="moodText">قدم‌های کوچیک هم مهمن</strong><div class="muted">لازم نیست هر روز عالی باشی.</div></div></div>
+   <div class="quick" style="margin-top:17px"><button onclick="setMood('😊','خوب و پرانرژی')">😊 خوبم</button><button onclick="setMood('😌','آرومم')">😌 آرومم</button><button onclick="setMood('😴','کمی خسته‌ام')">😴 خسته‌ام</button><button onclick="setMood('🥰','حالم عالیه')">🥰 عالی‌ام</button></div>
+  </section>
+  <section class="panel"><h2>پیشرفت این ماه</h2><div class="progressline"><span>مجموع ثبت عادت‌ها</span><strong id="monthPct">۰٪</strong></div><div class="progressbar"><span id="monthBar" style="width:0%"></span></div><div class="muted" id="monthHint" style="margin-top:10px">هنوز شروع نکردی؛ اولین تیک رو بزن 🌷</div></section>
+  <section class="panel"><h2>یادآوری کوچولو 💌</h2><div style="line-height:2;color:#777;font-size:12px">قرار نیست همه‌چیز رو یک‌روزه تغییر بدی. فقط امروز رو کمی بهتر از دیروز بساز.</div></section>
+ </aside>
+</div>
+<div class="footer">روشان · برنامه‌ریز شخصی آفلاین 🌷</div>
+</div>
+<div class="welcome-screen" id="welcomeScreen" hidden>
+ <div class="welcome-card">
+  <div class="welcome-mark">✿</div>
+  <div class="welcome-eyebrow">ROSHAN · DAILY PLANNER</div>
+  <h1 id="welcomeTitle">به روشن خوش آمدی</h1>
+  <p id="welcomeIntro">برای شروع، زبان برنامه و نام نمایشی خودت را انتخاب کن.</p>
+  <label class="field"><span id="welcomeLangLabel">زبان برنامه</span><select id="welcomeLanguage" onchange="previewWelcomeLanguage(this.value)"><option value="fa">فارسی</option><option value="en">English</option></select></label>
+  <label class="field"><span id="welcomeNameLabel">اسم شما</span><input id="welcomeName" maxlength="40" placeholder="مثلاً سارا" autocomplete="name"></label>
+  <button class="btn primary welcome-start" onclick="finishWelcome()" id="welcomeStart">ورود به روشن</button>
+  <div class="welcome-foot" id="welcomeFoot">اطلاعاتت فقط روی همین دستگاه ذخیره می‌شود.</div>
+ </div>
+</div>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal"><h3 id="modalTitle">افزودن</h3><div id="modalFields"></div><div class="modal-actions"><button class="btn primary" style="flex:1" onclick="saveModal()">ذخیره</button><button class="btn" onclick="closeModal()">انصراف</button></div></div></div>
+<script>
+(async function roshanDesktopBoot(){
+  let initial=null;
+  try { if(window.__TAURI__?.core?.invoke) initial=await window.__TAURI__.core.invoke('load_planner_data'); } catch(e) { console.error('Could not load Roshan data',e); }
+  window.__ROSHAN_INITIAL_DATA__=initial;
+  try{window.__ROSHAN_LOCAL_DATA__=localStorage.getItem('roshanPlanner')}catch(e){window.__ROSHAN_LOCAL_DATA__=null}
+
+const $=id=>document.getElementById(id);
+let appLanguage='fa';
+const nativeInvoke=window.__TAURI__?.core?.invoke;
+let nativeWriteQueue=Promise.resolve();
+const nativeSavedText=window.__ROSHAN_INITIAL_DATA__||null;
+const localSavedText=window.__ROSHAN_LOCAL_DATA__||null;
+const fa=n=>new Intl.NumberFormat(appLanguage==='en'?'en-US':'fa-IR').format(n);
+const fmtDate=d=>new Intl.DateTimeFormat(appLanguage==='en'?'en-US-u-ca-persian':'fa-IR-u-ca-persian',{day:'numeric',month:'long',year:'numeric'}).format(d);
+const fmtMonth=d=>new Intl.DateTimeFormat(appLanguage==='en'?'en-US-u-ca-persian':'fa-IR-u-ca-persian',{month:'long',year:'numeric'}).format(d);
+function parseLocalDate(value){
+ if(value instanceof Date){const d=new Date(value.getFullYear(),value.getMonth(),value.getDate(),12);return d}
+ const m=String(value??'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ if(m)return new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),12);
+ const d=new Date(value);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);
+}
+const key=d=>{let x=parseLocalDate(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const today=new Date();today.setHours(0,0,0,0);
+const nativeData=nativeSavedText?(()=>{try{return JSON.parse(nativeSavedText)}catch{return null}})():null;
+const localData=localSavedText?(()=>{try{return JSON.parse(localSavedText)}catch{return null}})():null;
+let data=(()=>{const a=nativeData,b=localData;if(a&&b)return (Number(b.meta?.updatedAt||0)>Number(a.meta?.updatedAt||0))?b:a;return a||b||{tasks:[],habits:[],checks:{},mood:{}}})();
+function normalizePlannerData(){
+ data=data&&typeof data==='object'?data:{};
+ data.tasks=Array.isArray(data.tasks)?data.tasks:[];
+ data.habits=Array.isArray(data.habits)?data.habits:[];
+ data.checks=data.checks&&typeof data.checks==='object'?data.checks:{};
+ data.mood=data.mood&&typeof data.mood==='object'?data.mood:{};
+ data.goals=Array.isArray(data.goals)?data.goals:[];
+ data.notes=data.notes&&typeof data.notes==='object'?data.notes:{};
+ data.focusLog=Array.isArray(data.focusLog)?data.focusLog:[];
+ data.countdowns=Array.isArray(data.countdowns)?data.countdowns:[];
+ data.weeklyReviews=data.weeklyReviews&&typeof data.weeklyReviews==='object'?data.weeklyReviews:{};
+ data.settings={theme:'light',accent:'#d77b91',fontSize:'normal',density:'comfortable',sidebar:'wide',focusMinutes:25,breakMinutes:5,alarmSound:'soft',language:'fa',...(data.settings||{})};if(data.settings.accent==='#c98793')data.settings.accent='#d77b91';
+ data.profile={name:'ایلیا',language:'fa',setupComplete:true,...(data.profile||{})};
+ data.weeklyPlans=Array.isArray(data.weeklyPlans)?data.weeklyPlans:[];
+ data.tasks.forEach(t=>{if(!t.done||typeof t.done!=='object')t.done={};});
+ return data;
+}
+normalizePlannerData();
+let monthCursor=new Date(today.getFullYear(),today.getMonth(),today.getDate(),12), modalType='',selectedView='today';
+function persistData(){
+ data.meta=data.meta||{};data.meta.updatedAt=Date.now();
+ const payload=JSON.stringify(data);
+ try{localStorage.setItem('roshanPlanner',payload)}catch(e){console.warn('Local mirror save failed',e)}
+ if(nativeInvoke){
+  nativeWriteQueue=nativeWriteQueue.then(()=>nativeInvoke('save_planner_data',{payload})).then(()=>{if($('saveState'))$('saveState').textContent=appLanguage==='en'?'● Saved automatically':'● ذخیره خودکار فعال است'}).catch(err=>{console.error('Roshan save failed',err);if($('saveState'))$('saveState').textContent=appLanguage==='en'?'Save error':'خطا در ذخیره‌سازی'});
+ }else{try{localStorage.setItem('roshanPlannerDev',payload)}catch(e){console.warn(e)}}
+}
+function save(){normalizePlannerData();persistData();render()}
+function checked(id,date){return !!(data.checks[date]&&data.checks[date][id])}
+function setCheck(id,date,val){data.checks[date]??={};data.checks[date][id]=val;save()}
+function taskOccurs(t,d){
+ const created=parseLocalDate(t.created),day=parseLocalDate(d);
+ if(day<created)return false;
+ if(t.repeat==='daily')return true;
+ if(t.repeat==='alternate')return Math.round((day-created)/86400000)%2===0;
+ if(t.repeat==='weekly')return day.getDay()===created.getDay();
+ return key(day)===(t.due||t.created);
+}
+function isTaskDone(t,d){return !!(t.done&&t.done[key(d)])}
+function toggleTask(id,d){let t=data.tasks.find(x=>x.id===id);t.done??={};t.done[key(d)]=!t.done[key(d)];save()}
+function toggleHabit(id,d){setCheck(id,key(d),!checked(id,key(d)))}
+function render(){
+ $('todayLine').textContent=fmtDate(today)+' · پلنر شخصی تو';
+ $('todayDate').textContent=fmtDate(today);
+ const todays=data.tasks.filter(t=>taskOccurs(t,today)),done=todays.filter(t=>isTaskDone(t,today)).length;
+ const active=data.habits.filter(h=>h.active!==false),hd=active.filter(h=>checked(h.id,key(today))).length;
+ const total=todays.length+active.length,complete=done+hd,pct=total?Math.round(complete/total*100):0;
+ $('todayPct').textContent=fa(pct)+'٪';$('doneCount').textContent=fa(complete);$('habitCount').textContent=fa(active.length);
+ const tracked=Object.keys(data.checks).filter(k=>Object.values(data.checks[k]).some(Boolean)).length;$('trackedDays').textContent=fa(tracked);
+ $('taskPct').textContent=fa(todays.length?Math.round(done/todays.length*100):0)+'٪';$('taskBar').style.width=(todays.length?done/todays.length*100:0)+'%';
+ $('taskList').innerHTML=todays.length?todays.map(t=>`<div class="task ${isTaskDone(t,today)?'done':''}"><input class="check" type="checkbox" ${isTaskDone(t,today)?'checked':''} onchange="toggleTask('${t.id}',today)"><div class="task-name">${esc(t.name)}</div><span class="tag">${repeatLabel(t.repeat)}</span><button class="small-action" title="حذف" onclick="deleteTask('${t.id}')">×</button></div>`).join(''):'<div class="empty">برای امروز کاری ثبت نشده. یک کار کوچولو اضافه کن 🌱</div>';
+ $('todayHabits').innerHTML=active.length?active.map(h=>`<div class="task ${checked(h.id,key(today))?'done':''}"><input class="check" type="checkbox" ${checked(h.id,key(today))?'checked':''} onchange="toggleHabit('${h.id}',today)"><div class="habit-emoji">${h.emoji||'🌱'}</div><div class="task-name">${esc(h.name)}</div><button class="small-action" onclick="deleteHabit('${h.id}')">×</button></div>`).join(''):'<div class="empty">هنوز عادتی اضافه نکردی.</div>';
+ $('habitList').innerHTML=active.length?active.map(h=>`<div class="habit-row"><div class="habit-emoji">${h.emoji||'🌱'}</div><div class="habit-title"><strong>${esc(h.name)}</strong><div class="habit-meta">${fa(countHabit(h.id))} بار ثبت‌شده</div></div><button class="btn" onclick="deleteHabit('${h.id}')">حذف</button></div>`).join(''):'<div class="empty">برای شروع، اولین عادتت رو اضافه کن.</div>';
+ renderChart();renderMonth();
+ const persianDays=persianMonthDates(monthCursor),persianMonthKeys=new Set(persianDays.map(d=>key(d)));
+ const monthKeys=Object.keys(data.checks).filter(k=>persianMonthKeys.has(k));
+ let hits=0;monthKeys.forEach(k=>hits+=Object.values(data.checks[k]).filter(Boolean).length);
+ const possible=active.length*persianDays.length;
+ const mp=possible?Math.round(hits/possible*100):0;$('monthPct').textContent=fa(mp)+'٪';$('monthBar').style.width=mp+'%';$('monthHint').textContent=hits?`${fa(hits)} ثبت موفق در این ماه؛ ادامه بده 🌷`:'هنوز شروع نکردی؛ اولین تیک رو بزن 🌷';
+ const m=data.mood[key(today)];if(m){$('moodFace').textContent=m.face;$('moodText').textContent=m.text}
+}
+function countHabit(id){let n=0;Object.values(data.checks).forEach(day=>{if(day[id])n++});return n}
+function repeatLabel(r){return ({daily:'هر روز',alternate:'یک روز در میان',weekly:'هفتگی',once:'فقط امروز'})[r]||'هر روز'}
+
+function renderChart(){
+ let days=[],sum=0;
+ for(let i=6;i>=0;i--){
+  let d=new Date(today);d.setDate(today.getDate()-i);
+  let dayTasks=data.tasks.filter(t=>taskOccurs(t,d)),doneTasks=dayTasks.filter(t=>isTaskDone(t,d)).length;
+  let active=data.habits.filter(h=>h.active!==false),doneHabits=active.filter(h=>checked(h.id,key(d))).length;
+  let total=dayTasks.length+active.length,done=doneTasks+doneHabits,pct=total?Math.round(done/total*100):0;
+  days.push({d,pct,taskPct:total?doneTasks/total*100:0,habitPct:total?doneHabits/total*100:0,done,total});
+  sum+=pct;
+ }
+ const chart=$('chart');if(!chart)return;
+ chart.innerHTML=days.map(x=>`<div class="barwrap" title="${fmtDate(x.d)} · ${fa(x.pct)}٪"><div class="bar-stack"><div class="bar-segment task-segment" style="height:${x.taskPct}%"></div><div class="bar-segment habit-segment" style="height:${x.habitPct}%"></div></div><div class="barlabel">${new Intl.DateTimeFormat(appLanguage==='en'?'en-US':'fa-IR',{weekday:'short'}).format(x.d)}</div><div class="bar-value">${fa(x.pct)}٪</div></div>`).join('');
+ if($('weeklyAverage'))$('weeklyAverage').textContent=fa(Math.round(sum/7))+'٪ میانگین';
+}
+function persianParts(d){
+ const parts=new Intl.DateTimeFormat('en-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(d);
+ const o={};parts.forEach(p=>{if(p.type==='year'||p.type==='month'||p.type==='day')o[p.type]=Number(p.value)});return o;
+}
+function startOfPersianMonth(date){
+ let d=new Date(date.getFullYear(),date.getMonth(),date.getDate(),12),p=persianParts(d);
+ while(true){let prev=new Date(d);prev.setDate(prev.getDate()-1);let q=persianParts(prev);if(q.year!==p.year||q.month!==p.month)break;d=prev}
+ return d;
+}
+function persianMonthDates(date){
+ let first=startOfPersianMonth(date),p=persianParts(first),days=[];
+ for(let i=0;i<32;i++){let d=new Date(first);d.setDate(first.getDate()+i);let q=persianParts(d);if(q.year!==p.year||q.month!==p.month)break;days.push(d)}
+ return days;
+}
+function toggleHabitKey(id,dateKey){data.checks[dateKey]??={};data.checks[dateKey][id]=!data.checks[dateKey][id];save()}
+function renderMonth(){
+ const days=persianMonthDates(monthCursor),p=persianParts(days[0]);
+ $('monthTitle').textContent=fmtMonth(days[0]);
+ const names=appLanguage==='en'?['Sat','Sun','Mon','Tue','Wed','Thu','Fri']:['ش','ی','د','س','چ','پ','ج'];
+ let offset=(days[0].getDay()+1)%7;
+ let s='<div class="month-grid" style="margin-bottom:18px">'+names.map(x=>`<div class="weekday">${x}</div>`).join('');
+ for(let i=0;i<offset;i++)s+='<div class="day out"></div>';
+ days.forEach(d=>{
+  const k=key(d),pd=persianParts(d),any=data.habits.some(h=>checked(h.id,k));
+  s+=`<div class="day ${k===key(today)?'selected':''} ${any?'has':''}" title="${fmtDate(d)}">${fa(pd.day)}${any?'<i class="dot"></i>':''}</div>`;
+ });
+ s+='</div>';
+ if(data.habits.length){
+  s+='<div class="track-wrap"><table class="track"><thead><tr><th>'+(appLanguage==='en'?'Habit':'عادت')+'</th>'+days.map(d=>`<th>${fa(persianParts(d).day)}</th>`).join('')+'</tr></thead><tbody>';
+  data.habits.filter(h=>h.active!==false).forEach(h=>{
+   s+=`<tr><td>${h.emoji||'🌱'} ${esc(h.name)}</td>`;
+   days.forEach(d=>{let k=key(d);s+=`<td><input type="checkbox" ${checked(h.id,k)?'checked':''} onchange="toggleHabitKey('${h.id}','${k}')"></td>`});
+   s+='</tr>';
+  });
+  s+='</tbody></table></div>';
+ }
+ $('monthTrack').innerHTML=s;
+}
+function changeMonth(n){const first=startOfPersianMonth(monthCursor);const probe=new Date(first);probe.setDate(first.getDate()+(n>0?40:-1));monthCursor=startOfPersianMonth(probe);render()}
+function setMood(face,text){data.mood[key(today)]={face,text};save()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(type){modalType=type;$('modalTitle').textContent=type==='task'?'افزودن کار جدید':'افزودن عادت جدید';$('modalFields').innerHTML=type==='task'?`<div class="field"><label>عنوان کار</label><input id="newName" placeholder="مثلاً تمرین زبان"></div><div class="field"><label>تکرار</label><select id="newRepeat"><option value="daily">هر روز</option><option value="alternate">یک روز در میان</option><option value="weekly">هفتگی</option><option value="once">فقط امروز</option></select></div>`:`<div class="field"><label>نام عادت</label><input id="newName" placeholder="مثلاً مطالعه، ورزش، آب خوردن"></div><div class="field"><label>ایموجی (اختیاری)</label><input id="newEmoji" maxlength="4" placeholder="🌱"></div>`;$('modalBg').classList.add('show');$('newName').focus()}
+function closeModal(){$('modalBg').classList.remove('show')}
+function saveModal(){let name=$('newName').value.trim();if(!name){$('newName').focus();return}let id='x'+Date.now();if(modalType==='task')data.tasks.push({id,name,repeat:$('newRepeat').value,created:key(today),done:{}});else data.habits.push({id,name,emoji:$('newEmoji').value.trim()||'🌱',active:true});closeModal();save()}
+function deleteTask(id){if(confirm('این کار حذف شود؟')){data.tasks=data.tasks.filter(t=>t.id!==id);save()}}
+function deleteHabit(id){if(confirm('این عادت و ثبت‌های آن حذف شود؟')){data.habits=data.habits.filter(h=>h.id!==id);Object.values(data.checks).forEach(x=>delete x[id]);save()}}
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));selectedView=b.dataset.view;['today','habits','month'].forEach(v=>$('view-'+v).style.display=v===selectedView?'block':'none')}));
+render();
+
+// ===== افزونه‌های نسخه پلاس =====
+data.goals ??= [];
+data.notes ??= {};
+data.focusLog ??= [];
+data.settings ??= {focusMinutes:25, shortBreak:5};
+let timerSeconds=(data.settings?.focusMinutes||25)*60, timerInterval=null, timerMode='focus', timerRunning=false;
+const originalOpenModal=openModal, originalSaveModal=saveModal, originalRender=render;
+openModal=function(type){
+ originalOpenModal(type);
+ if(type==='task'){
+  $('modalFields').insertAdjacentHTML('beforeend',`
+   <div class="field"><label>اولویت</label><select id="taskPriority"><option value="p2">بالا</option><option value="p1">فوری</option><option value="p3" selected>معمولی</option><option value="p4">کم</option></select></div>
+   <div class="field"><label>موعد انجام</label><input id="taskDue" type="date" value="${key(today)}"></div>
+   <div class="field"><label>ساعت (اختیاری)</label><input id="taskTime" type="time"></div>
+   <div class="field"><label>مدت تخمینی (دقیقه)</label><input id="taskDuration" type="number" min="5" step="5" placeholder="مثلاً ۳۰"></div>
+   <div class="field"><label>پروژه / دسته‌بندی</label><select id="taskProject"><option>شخصی</option><option>درس و یادگیری</option><option>سلامتی</option><option>کار</option><option>خانواده</option><option>متفرقه</option></select></div>
+   <div class="field"><label>یادداشت</label><textarea id="taskNote" placeholder="جزئیات یا لینک مرتبط..."></textarea></div>`);
+ }
+};
+saveModal=function(){
+ const name=$('newName').value.trim(); if(!name){$('newName').focus();return}
+ if(modalType==='task'){
+  const id='x'+Date.now();
+  data.tasks.push({id,name,repeat:$('newRepeat').value,created:key(today),done:{},priority:$('taskPriority')?.value||'p3',due:$('taskDue')?.value||key(today),time:$('taskTime')?.value||'',duration:Number($('taskDuration')?.value)||0,project:$('taskProject')?.value||'شخصی',note:$('taskNote')?.value||''});
+  closeModal();save();
+ } else originalSaveModal();
+};
+render=function(){originalRender();renderPlus()};
+function taskDueDate(t){return t.due||t.created}
+function isCompleted(t){return !!(t.done&&Object.values(t.done).some(Boolean))}
+function priorityLabel(p){return ({p1:'فوری',p2:'بالا',p3:'معمولی',p4:'کم'})[p]||'معمولی'}
+function taskCard(t){
+ const due=taskDueDate(t), late=due<key(today)&&!isCompleted(t);
+ return `<div class="extra-task"><div class="extra-task-top"><strong>${esc(t.name)}</strong><span class="meta-pill priority-${t.priority||'p3'}">${priorityLabel(t.priority)}</span></div>
+ <div class="meta-row"><span class="meta-pill">${esc(t.project||'شخصی')}</span><span class="meta-pill">${esc(due)}</span>${t.time?`<span class="meta-pill">${esc(t.time)}</span>`:''}${t.duration?`<span class="meta-pill">${fa(t.duration)} دقیقه</span>`:''}${late?'<span class="meta-pill" style="background:#fbe5e5;color:#a33">عقب‌افتاده</span>':''}</div>
+ ${t.note?`<small>${esc(t.note)}</small>`:''}
+ <div class="extra-actions"><button onclick="markTaskDone('${t.id}')">${isCompleted(t)?'✓ انجام‌شده':'علامت انجام'}</button><button onclick="rescheduleTask('${t.id}')">انتقال به امروز</button><button onclick="editTaskDetails('${t.id}')">ویرایش جزئیات</button></div></div>`;
+}
+function markTaskDone(id){const t=data.tasks.find(x=>x.id===id);if(!t)return;t.done??={};t.done[key(today)]=!t.done[key(today)];save()}
+function rescheduleTask(id){const t=data.tasks.find(x=>x.id===id);if(!t)return;t.due=key(today);save()}
+function editTaskDetails(id){
+ const t=data.tasks.find(x=>x.id===id);if(!t)return;
+ const due=prompt('تاریخ موعد با قالب YYYY-MM-DD',taskDueDate(t));if(due===null)return;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(due)){alert('قالب تاریخ معتبر نیست.');return}
+ t.due=due;const time=prompt('ساعت انجام (مثلاً 14:30)؛ خالی = بدون ساعت',t.time||'');if(time===null)return;t.time=time;
+ const p=prompt('اولویت: p1 فوری، p2 بالا، p3 معمولی، p4 کم',t.priority||'p3');if(p!==null&&['p1','p2','p3','p4'].includes(p))t.priority=p;
+ save();
+}
+function renderPlus(){
+ const tasks=data.tasks||[];
+ const days=[];for(let i=0;i<7;i++){const d=new Date(today);d.setDate(today.getDate()+i);days.push(d)}
+ if($('weekGrid'))$('weekGrid').innerHTML=days.map(d=>{const k=key(d),list=tasks.filter(t=>taskOccurs(t,d)&&!isTaskDone(t,d)),plans=data.weeklyPlans.filter(p=>p.date===k);return `<div class="week-day ${k===key(today)?'today':''}"><div class="week-day-head"><strong>${new Intl.DateTimeFormat(appLanguage==='en'?'en-US':'fa-IR',{weekday:'long'}).format(d)} ${fa(persianParts(d).day)}</strong><button class="mini-btn" onclick="openPlanModal('${k}')">＋</button></div>${list.map(t=>`<div class="week-item">${esc(t.name)}${t.time?' · '+esc(t.time):''}</div>`).join('')}${plans.map(p=>`<div class="week-entry"><button class="entry-delete" onclick="removeWeeklyPlan('${p.id}')">×</button><strong>${esc(p.title)}</strong><span class="entry-time">${esc(p.start||'')} ${p.end?'– '+esc(p.end):''}</span></div>`).join('')}${(!list.length&&!plans.length)?`<div class="muted" style="margin-top:8px">${appLanguage==='en'?'Empty':'خالی'}</div>`:''}</div>`}).join('');
+ const quadrants=[['فوری و مهم','p1'],['مهم، غیرفوری','p2'],['فوری، کم‌اهمیت','p3'],['نه فوری نه مهم','p4']];
+ if($('matrixGrid'))$('matrixGrid').innerHTML=quadrants.map(([title,p])=>`<div class="quad"><h3>${title}</h3>${tasks.filter(t=>(t.priority||'p3')===p&&!isTaskDone(t,today)).map(t=>`<div class="week-item">${esc(t.name)}</div>`).join('')||'<div class="muted">کاری در این بخش نیست.</div>'}</div>`).join('');
+ if($('goalList'))$('goalList').innerHTML=data.goals.length?data.goals.map((g,i)=>`<div class="goal-row"><div style="display:flex;align-items:center;gap:8px"><strong style="flex:1">${esc(g.name)}</strong><span class="muted">${fa(g.current)}/${fa(g.target)}</span></div><div class="progressbar"><span style="width:${Math.min(100,g.target?g.current/g.target*100:0)}%"></span></div><div class="extra-actions"><button onclick="updateGoal(${i},1)">＋ یک قدم</button><button onclick="updateGoal(${i},-1)">− یک قدم</button><button onclick="deleteGoal(${i})">حذف</button></div></div>`).join(''):'<div class="empty">هنوز هدفی ثبت نکردی. اولین هدفت رو اضافه کن.</div>';
+ if($('dailyNote')){$('noteDate').textContent=fmtDate(today);$('dailyNote').value=data.notes[key(today)]||''}
+ if($('statsGrid')){
+  const completed=tasks.filter(isCompleted).length, overdue=tasks.filter(t=>(t.repeat==='once'||!t.repeat)&&taskDueDate(t)<key(today)&&!isCompleted(t)).length;
+  const totalHabitChecks=Object.values(data.checks).reduce((a,d)=>a+Object.values(d).filter(Boolean).length,0);
+  const focusMinutes=data.focusLog.reduce((a,x)=>a+(x.minutes||0),0);
+  const streak=habitStreak();
+  const stats=[['کل کارها',tasks.length],['کارهای تکمیل‌شده',completed],['کارهای عقب‌افتاده',overdue],['ثبت عادت‌ها',totalHabitChecks],['دقیقه تمرکز',focusMinutes],['بهترین زنجیره عادت',streak+' روز']];
+  $('statsGrid').innerHTML=stats.map(([a,b])=>`<div class="extra-card"><div class="muted">${a}</div><div style="font-size:23px;font-weight:bold;margin-top:6px">${typeof b==='number'?fa(b):b}</div></div>`).join('');
+  $('completedArchive').innerHTML=tasks.filter(isCompleted).slice(-12).reverse().map(t=>`<div class="extra-task"><strong>${esc(t.name)}</strong><div class="muted">${esc(t.project||'شخصی')}</div></div>`).join('')||'<div class="muted">هنوز کاری در آرشیو نیست.</div>';
+  renderWeeklyReview();
+ }
+ updateTimerUI();
+}
+function currentWeekRange(){
+ const start=parseLocalDate(today),offset=(start.getDay()+1)%7;start.setDate(start.getDate()-offset);
+ const end=new Date(start);end.setDate(start.getDate()+6);return {start,end};
+}
+function renderWeeklyReview(){
+ if(!$('weeklyReviewStats'))return;
+ const {start,end}=currentWeekRange(),startKey=key(start),endKey=key(end),active=data.habits.filter(h=>h.active!==false);
+ let taskTotal=0,taskDone=0,habitDone=0;
+ for(let i=0;i<7;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);
+  const todays=data.tasks.filter(t=>taskOccurs(t,d));taskTotal+=todays.length;taskDone+=todays.filter(t=>isTaskDone(t,d)).length;
+  habitDone+=active.filter(h=>checked(h.id,key(d))).length;
+ }
+ const focusMinutes=data.focusLog.filter(x=>x.date>=startKey&&x.date<=endKey).reduce((a,x)=>a+(Number(x.minutes)||0),0);
+ const stats=[['کارهای انجام‌شده',`${fa(taskDone)} از ${fa(taskTotal)}`],['ثبت عادت‌ها',`${fa(habitDone)} از ${fa(active.length*7)}`],['زمان تمرکز',`${fa(focusMinutes)} دقیقه`]];
+ $('weeklyReviewStats').innerHTML=stats.map(([a,b])=>`<div class="extra-card"><div class="muted">${a}</div><div style="font-size:19px;font-weight:bold;margin-top:6px">${b}</div></div>`).join('');
+ $('reviewWeekLabel').textContent=fmtDate(start)+' تا '+fmtDate(end);
+ $('weeklyReflection').value=data.weeklyReviews[startKey]||'';
+}
+function saveWeeklyReview(){const {start}=currentWeekRange();data.weeklyReviews[key(start)]=$('weeklyReflection').value;save();alert('مرور هفتگی ذخیره شد.');}
+function habitStreak(){let n=0;for(let i=0;i<365;i++){let d=new Date(today);d.setDate(today.getDate()-i);let active=data.habits.filter(h=>h.active!==false);if(!active.length||!active.every(h=>checked(h.id,key(d))))break;n++}return n}
+function addGoal(){const name=prompt('عنوان هدف چیست؟');if(!name||!name.trim())return;const target=Number(prompt('هدف چند قدم دارد؟ (مثلاً ۱۰)',10));if(!target||target<1)return;data.goals.push({name:name.trim(),target,current:0});save()}
+function updateGoal(i,n){const g=data.goals[i];if(!g)return;g.current=Math.max(0,Math.min(g.target,g.current+n));save()}
+function deleteGoal(i){if(confirm('این هدف حذف شود؟')){data.goals.splice(i,1);save()}}
+function saveNote(){data.notes[key(today)]=$('dailyNote').value;save();alert('یادداشت ذخیره شد.')}
+function updateTimerUI(){if(!$('timerDisplay'))return;$('timerDisplay').textContent=String(Math.floor(timerSeconds/60)).padStart(2,'0')+':'+String(timerSeconds%60).padStart(2,'0');$('focusMode').textContent=timerMode==='focus'?(appLanguage==='en'?`Focus session · ${data.settings?.focusMinutes||25} min`:`جلسه تمرکز · ${fa(data.settings?.focusMinutes||25)} دقیقه`):(appLanguage==='en'?`Break · ${data.settings?.breakMinutes||5} min`:`استراحت · ${fa(data.settings?.breakMinutes||5)} دقیقه`);$('focusStatus').textContent=timerRunning?'در حال اجرا': 'آماده‌ای؟';$('focusSessions').textContent=fa(data.focusLog.length);$('focusMinutes').textContent=fa(data.focusLog.reduce((a,x)=>a+x.minutes,0))}
+function startTimer(){if(timerRunning)return;timerRunning=true;timerInterval=setInterval(()=>{timerSeconds--;if(timerSeconds<=0){clearInterval(timerInterval);timerRunning=false;if(timerMode==='focus'){data.focusLog.push({date:key(today),minutes:(data.settings?.focusMinutes||25)});save();playAlarm();alert(tr('آفرین! یک جلسه تمرکز کامل شد. وقت استراحت کوتاهه.'))}else{playAlarm();alert(tr('استراحت تموم شد؛ آماده یک جلسه تمرکز دیگه‌ای؟'))}switchTimerMode();}updateTimerUI()},1000);updateTimerUI()}
+function pauseTimer(){if(timerInterval)clearInterval(timerInterval);timerRunning=false;updateTimerUI()}
+function resetTimer(){pauseTimer();timerSeconds=(timerMode==='focus'?(data.settings?.focusMinutes||25):(data.settings?.breakMinutes||5))*60;updateTimerUI()}
+function switchTimerMode(){pauseTimer();timerMode=timerMode==='focus'?'break':'focus';timerSeconds=(timerMode==='focus'?(data.settings?.focusMinutes||25):(data.settings?.breakMinutes||5))*60;updateTimerUI()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section[id^="view-"]').forEach(s=>s.style.display=s.id==='view-'+b.dataset.view?'block':'none')}));
+window.addEventListener('beforeunload',()=>{if(timerInterval)clearInterval(timerInterval)});
+render();
+
+
+// ===== Elia Planner Pro: navigation, personalization, countdowns =====
+data.countdowns ??= [];
+data.settings ??= {theme:'light',accent:'#c98793',fontSize:'normal',density:'comfortable',sidebar:'wide',focusMinutes:25,breakMinutes:5};
+const navItems=[
+ ['today','☀️','امروز'],['habits','🌱','عادت‌ها'],['month','🗓️','نمای ماهانه'],
+ ['week','📅','هفته'],['matrix','🎯','اولویت‌ها'],['focus','⏱️','تمرکز'],
+ ['goals','🏆','اهداف'],['countdown','🎉','شمارش معکوس'],['notes','📝','یادداشت'],['stats','📊','گزارش'],['settings','⚙️','تنظیمات']
+];
+const nav=$('sideNav');
+navItems.forEach(([view,icon,label],i)=>{
+ if(i===3||i===6||i===10){const sep=document.createElement('div');sep.className='nav-separator';nav.appendChild(sep)}
+ const b=document.createElement('button');b.className='tab'+(view==='today'?' active':'');b.dataset.view=view;
+ b.innerHTML=`<span class="nav-icon">${icon}</span><span>${label}</span>`;
+ b.addEventListener('click',()=>showView(view));nav.appendChild(b);
+});
+function showView(view){
+ document.querySelectorAll('.side-nav .tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ document.querySelectorAll('main section[id^="view-"]').forEach(s=>s.style.display=s.id==='view-'+view?'block':'none');
+ selectedView=view;
+ if(view==='settings')renderSettings();
+}
+function renderTaskList(){
+ const q=($('taskSearch')?.value||'').trim().toLowerCase(),f=$('taskFilter')?.value||'all';
+ const tasks=data.tasks.filter(t=>taskOccurs(t,today));
+ const filtered=tasks.filter(t=>{
+  const done=isTaskDone(t,today),late=(t.repeat==='once'||!t.repeat)&&(t.due||t.created)<key(today)&&!done;
+  return (!q||t.name.toLowerCase().includes(q)||(t.project||'').toLowerCase().includes(q))&&(f==='all'||(f==='open'&&!done)||(f==='done'&&done)||(f==='late'&&late));
+ });
+ $('taskList').innerHTML=filtered.length?filtered.map(t=>`<div class="task ${isTaskDone(t,today)?'done':''}"><input class="check" type="checkbox" ${isTaskDone(t,today)?'checked':''} onchange="toggleTask('${t.id}',today)"><div class="task-name">${esc(t.name)}${t.time?`<div class="muted">${esc(t.time)} · ${fa(t.duration||0)} دقیقه</div>`:''}</div>${t.priority?`<span class="tag">${priorityLabel(t.priority)}</span>`:''}<button class="small-action" title="حذف" onclick="deleteTask('${t.id}')">×</button></div>`).join(''):'<div class="empty">موردی با این فیلتر پیدا نشد.</div>';
+}
+const prevRender=render;
+render=function(){prevRender();renderTaskList();renderCountdowns();renderSettings()};
+function applySettings(){
+ const s=data.settings;document.body.dataset.theme=s.theme||'light';
+ document.documentElement.style.setProperty('--accent',s.accent||'#c98793');
+ document.documentElement.style.setProperty('--pink',s.accent||'#c98793');
+ document.documentElement.style.setProperty('--accent-soft',s.theme==='dark'?'#44313d':(s.theme==='lavender'?'#eee7f8':(s.theme==='ocean'?'#e1eff6':(s.theme==='sage'?'#e4eee1':'#f6e8e9'))));
+ document.body.classList.toggle('large-font',s.fontSize==='large');document.body.classList.toggle('small-font',s.fontSize==='small');
+ document.body.classList.toggle('compact',s.density==='compact');document.body.classList.toggle('slim-nav',s.sidebar==='slim');
+}
+function renderSettings(){
+ if(!$('themeOptions'))return;applySettings();
+ document.querySelectorAll('.theme-choice').forEach(b=>b.classList.toggle('selected',b.dataset.theme===(data.settings.theme||'light')));
+ document.querySelectorAll('[data-accent]').forEach(b=>b.classList.toggle('selected',b.dataset.accent===(data.settings.accent||'#c98793')));
+ $('fontSetting').value=data.settings.fontSize||'normal';$('densitySetting').value=data.settings.density||'comfortable';$('sidebarSetting').value=data.settings.sidebar||'wide';
+ $('focusSetting').value=String(data.settings.focusMinutes||25);$('breakSetting').value=String(data.settings.breakMinutes||5);if($('alarmSetting'))$('alarmSetting').value=data.settings.alarmSound||'soft';if($('languageSetting'))$('languageSetting').value=appLanguage;if($('displayNameSetting'))$('displayNameSetting').value=data.profile?.name||'';
+}
+function saveSettings(){normalizePlannerData();persistData();applySettings()}
+document.querySelectorAll('.theme-choice').forEach(b=>b.addEventListener('click',()=>{data.settings.theme=b.dataset.theme;saveSettings();renderSettings()}));
+document.querySelectorAll('[data-accent]').forEach(b=>b.addEventListener('click',()=>{data.settings.accent=b.dataset.accent;saveSettings();renderSettings()}));
+function setFontSize(v){data.settings.fontSize=v;saveSettings()}
+function setDensity(v){data.settings.density=v;saveSettings()}
+function setSidebarMode(v){data.settings.sidebar=v;saveSettings()}
+function setFocusDuration(v){data.settings.focusMinutes=Number(v);if(timerMode==='focus'){pauseTimer();timerSeconds=Number(v)*60;updateTimerUI()}saveSettings()}
+function setBreakDuration(v){data.settings.breakMinutes=Number(v);if(timerMode==='break'){pauseTimer();timerSeconds=Number(v)*60;updateTimerUI()}saveSettings()}
+function resetAppearance(){data.settings={...data.settings,theme:'light',accent:'#d77b91',fontSize:'normal',density:'comfortable',sidebar:'wide'};saveSettings();renderSettings()}
+function addCountdown(){
+ const name=prompt('عنوان مناسبت یا اتفاق چیست؟');if(!name||!name.trim())return;
+ const date=prompt('تاریخ میلادی با قالب YYYY-MM-DD (مثلاً 2027-01-01)');if(!date)return;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||isNaN(new Date(date+'T00:00:00').getTime())){alert('تاریخ معتبر نیست.');return}
+ data.countdowns.push({id:'c'+Date.now(),name:name.trim(),date});save();
+}
+function deleteCountdown(id){if(confirm('این مناسبت حذف شود؟')){data.countdowns=data.countdowns.filter(x=>x.id!==id);save()}}
+function renderCountdowns(){
+ if(!$('countdownList'))return;
+ const todayKey=key(today);
+ $('countdownList').innerHTML=data.countdowns.length?data.countdowns.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(x=>{
+  const diff=Math.round((parseLocalDate(x.date)-parseLocalDate(today))/86400000),label=diff>0?`${fa(diff)} روز مانده`:diff===0?'امروز 🎉':`${fa(Math.abs(diff))} روز گذشته`;
+  return `<div class="countdown-card"><div class="countdown-days">${label}</div><strong>${esc(x.name)}</strong><span class="muted">${esc(fmtDate(parseLocalDate(x.date)))}</span><button class="small-action" onclick="deleteCountdown('${x.id}')">×</button></div>`;
+ }).join(''):'<div class="empty">هنوز مناسبتی ثبت نکردی. می‌توانی امتحان، تولد یا یک هدف مهم را اضافه کنی.</div>';
+}
+applySettings();
+showView('today');
+
+
+
+// ===== ROSHAN Desktop Edition: localization, onboarding, persistence and planner blocks =====
+const I18N={
+ 'پلنر شخصی ایلیا':'Roshan Planner','پلنر شخصی':'Daily planner','روشان':'Roshan','برنامه‌ریزی آرام، قدم‌به‌قدم':'Plan with clarity, one step at a time','امروز':'Today','عادت‌ها':'Habits','نمای ماهانه':'Monthly view','هفته':'Week','اولویت‌ها':'Priorities','تمرکز':'Focus','اهداف':'Goals','شمارش معکوس':'Countdown','یادداشت':'Notes','گزارش':'Reports','تنظیمات':'Settings','فضای شخصی ایلیا':'Your space','پیشرفت امروز':'Today’s progress','از کارها و عادت‌ها':'Tasks and habits','کارهای انجام‌شده':'Completed tasks','عادت‌های فعال':'Active habits','در برنامه تو':'In your plan','روزهای پیگیری':'Tracked days','روز دارای ثبت':'Days with entries','کارهای امروز ✨':'Today’s tasks ✨','عادت‌های امروز 🌱':'Today’s habits 🌱','افزودن':'Add','کار جدید':'New task','عادت جدید':'New habit','جست‌وجوی کارها...':'Search tasks...','همه کارها':'All tasks','انجام‌نشده':'Open','انجام‌شده':'Completed','عقب‌افتاده':'Overdue','پیشرفت کارهای امروز':'Today’s task progress','عادت‌های من 🌿':'My habits 🌿','عادت‌های کوچک، نتیجه‌های بزرگ':'Small habits, big results','پیگیری ماهانه عادت‌ها':'Monthly habit tracker','برای ثبت انجام هر عادت، مربع همان روز را علامت بزن.':'Tick the box under a date to mark a habit complete.','برنامه هفتگی':'Weekly planner','کارهای هر روز و موعدهای پیش رو':'Tasks and plans for each day','کار جدید':'New task','برنامه دستی':'Schedule manually','ماتریس آیزنهاور':'Eisenhower matrix','اول مهم‌ها، بعد فوری‌ها':'Important first, urgent next','اتاق تمرکز':'Focus room','جلسه تمرکز':'Focus session','زمان استراحت':'Break time','آماده‌ای؟':'Ready?','شروع':'Start','مکث':'Pause','بازنشانی':'Reset','استراحت':'Break','جلسه‌های تکمیل‌شده:':'Completed sessions:','دقیقه تمرکز:':'Focus minutes:','نکته تمرکز':'Focus tip','یک کار مشخص انتخاب کن، اعلان‌های مزاحم را ببند و تا پایان زمان فقط روی همان کار بمان.':'Choose one task, silence distractions, and stay with it until the timer ends.','اهداف من 🏆':'My goals 🏆','هدف بزرگ را به قدم‌های قابل انجام تبدیل کن.':'Turn a big goal into achievable steps.','هدف جدید':'New goal','دفترچه روزانه 📝':'Daily journal 📝','فکرها، اتفاق‌ها و چیزهایی که امروز یاد گرفتی.':'Thoughts, events, and what you learned today.','امروز چه چیزی در ذهنت می‌گذرد؟':'What is on your mind today?','شمارش معکوس 🎉':'Countdown 🎉','اتفاق‌های مهم و روزهای باقی‌مانده':'Important events and days remaining','مناسبت جدید':'New event','گزارش عملکرد 📊':'Performance report 📊','مروری بر پیشرفت و عادت‌ها':'A review of your progress and habits','کارهای اخیر انجام‌شده':'Recently completed tasks','مرور هفتگی 🌿':'Weekly review 🌿','یک جمع‌بندی کوتاه از هفته‌ات؛ برای هفته بعد بهتر برنامه‌ریزی کن.':'A short weekly reflection to help plan the next week.','پوسته برنامه':'App theme','رنگ کارهای انجام‌شده':'Completed-item color','پس‌زمینه کارها و عادت‌هایی که تیک می‌زنی با این رنگ مشخص می‌شود.':'Checked tasks and habits use this color as their background.','زبان و حساب کاربری':'Language and profile','زبان برنامه':'App language','نام نمایشی':'Display name','نام شما':'Your name','نمایش و چیدمان':'Display and layout','اندازه نوشته':'Text size','کوچک':'Small','معمولی':'Normal','بزرگ':'Large','فاصله کارت‌ها':'Card spacing','راحت':'Comfortable','فشرده':'Compact','نوار کناری':'Sidebar','کامل':'Full','باریک':'Slim','تمرکز و صدای هشدار':'Focus and alarm sound','مدت تمرکز':'Focus duration','استراحت کوتاه':'Short break','صدای پایان تمرکز':'Focus completion sound','زنگ ملایم':'Gentle chime','ناقوس':'Bells','دیجیتال':'Digital','پیانو':'Piano','بدون صدا':'Silent','پخش صدای آزمایشی':'Test sound','بازنشانی ظاهر':'Reset appearance','درباره ذخیره‌سازی':'About saving','اطلاعات به‌صورت خودکار روی همین دستگاه ذخیره می‌شود.':'Your data is saved automatically on this device.','حال و هوای امروزت':'How are you feeling today?','قدم‌های کوچیک هم مهمن':'Small steps matter','لازم نیست هر روز عالی باشی.':'You do not have to be perfect every day.','خوبم':'Good','آرومم':'Calm','خسته‌ام':'Tired','عالی‌ام':'Great','پیشرفت این ماه':'This month’s progress','مجموع ثبت عادت‌ها':'Total habit check-ins','هنوز شروع نکردی؛ اولین تیک رو بزن 🌷':'You have not started yet. Mark your first check-in 🌷','یادآوری کوچولو 💌':'A little reminder 💌','قرار نیست همه‌چیز رو یک‌روزه تغییر بدی. فقط امروز رو کمی بهتر از دیروز بساز.':'You do not have to change everything in one day. Make today a little better than yesterday.','خالی':'Empty','ذخیره خودکار فعال است':'Saved automatically','روشان · برنامه‌ریز شخصی آفلاین 🌷':'Roshan · Offline Personal Planner 🌷','اولویت':'Priority','فوری':'Urgent','بالا':'High','معمولی':'Normal','کم':'Low','شخصی':'Personal','درس و یادگیری':'Study & learning','سلامتی':'Health','کار':'Work','خانواده':'Family','متفرقه':'Other','هر روز':'Daily','یک روز در میان':'Every other day','هفتگی':'Weekly','فقط امروز':'Today only','عقب‌افتاده':'Overdue','افزودن کار جدید':'Add a task','نام عادت':'Habit name','ایموجی (اختیاری)':'Emoji (optional)','عنوان کار':'Task title','تکرار':'Repeat','موعد انجام':'Due date','ساعت (اختیاری)':'Time (optional)','مدت تخمینی (دقیقه)':'Estimated duration (minutes)','پروژه / دسته‌بندی':'Project / category','یادداشت':'Notes','جزئیات یا لینک مرتبط...':'Details or related link...','تاریخ موعد با قالب YYYY-MM-DD':'Due date in YYYY-MM-DD format','تاریخ معتبر نیست.':'The date is not valid.','ویرایش جزئیات':'Edit details','انتقال به امروز':'Move to today','علامت انجام':'Mark complete','✓ انجام‌شده':'✓ Completed','حذف':'Delete','ذخیره':'Save','انصراف':'Cancel','عنوان هدف چیست؟':'What is the goal?','هدف چند قدم دارد؟ (مثلاً ۱۰)':'How many steps does it have? (e.g. 10)','این هدف حذف شود؟':'Delete this goal?','یادداشت ذخیره شد.':'Note saved.','عنوان مناسبت یا اتفاق چیست؟':'What is the event called?','تاریخ میلادی با قالب YYYY-MM-DD (مثلاً 2027-01-01)':'Date in YYYY-MM-DD format (e.g. 2027-01-01)','تاریخ معتبر نیست.':'Invalid date.','این مناسبت حذف شود؟':'Delete this event?','آفرین! یک جلسه تمرکز کامل شد. وقت استراحت کوتاهه.':'Great work! Focus session complete. Time for a short break.','استراحت تموم شد؛ آماده یک جلسه تمرکز دیگه‌ای؟':'Break is over. Ready for another focus session?','هفته جاری':'Current week','کارهای انجام‌شده':'Completed tasks','ثبت عادت‌ها':'Habit check-ins','زمان تمرکز':'Focus time','تا هفته بعد بهتر برنامه‌ریزی کن':'Plan the next week with intention.'
+};
+function tr(text){if(appLanguage!=='en')return String(text);let out=String(text);Object.keys(I18N).sort((a,b)=>b.length-a.length).forEach(k=>{out=out.split(k).join(I18N[k])});return out;}
+function isUserContentNode(node){const p=node.parentElement;if(!p)return false;return !!p.closest('.task-name,.week-item,.week-entry strong,.goal-row strong,.countdown-card strong,.note-area,.habit-title strong,[data-user-content="true"]');}
+const roshanOriginalText=new WeakMap();
+const roshanOriginalAttrs=new WeakMap();
+function translateDOM(root=document.body){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let nodes=[];
+ while(walker.nextNode())nodes.push(walker.currentNode);
+ for(const node of nodes){
+  if(isUserContentNode(node))continue;
+  if(!roshanOriginalText.has(node))roshanOriginalText.set(node,node.nodeValue);
+  const base=roshanOriginalText.get(node);
+  const next=appLanguage==='en'?tr(base):base;
+  if(node.nodeValue!==next)node.nodeValue=next;
+ }
+ root.querySelectorAll('input[placeholder],textarea[placeholder],button[title],button[aria-label]').forEach(el=>{
+  let originals=roshanOriginalAttrs.get(el);if(!originals){originals={};roshanOriginalAttrs.set(el,originals);}
+  for(const attr of ['placeholder','title','aria-label'])if(el.hasAttribute(attr)){
+   if(!(attr in originals))originals[attr]=el.getAttribute(attr);
+   const base=originals[attr],next=appLanguage==='en'?tr(base):base;
+   if(el.getAttribute(attr)!==next)el.setAttribute(attr,next);
+  }
+ });
+}
+function applyLanguage(lang){appLanguage=lang==='en'?'en':'fa';document.title=appLanguage==='en'?'Roshan | Personal Planner':'روشان | برنامه‌ریز شخصی';document.documentElement.lang=appLanguage;document.documentElement.dir=appLanguage==='fa'?'rtl':'ltr';document.body.classList.toggle('lang-en',appLanguage==='en');document.body.dataset.lang=appLanguage;translateDOM();updateBrand();if($('sideNav'))rebuildNavigation();}
+function updateBrand(){const name=data.profile?.name||'';if($('brandTitle'))$('brandTitle').textContent=appLanguage==='en'?'Roshan':'روشان';if($('todayLine'))$('todayLine').textContent=fmtDate(today)+(appLanguage==='en'?(name?` · ${name}’s planner`:' · Your personal planner'):(name?` · برنامه شخصی ${name}`:' · برنامه شخصی تو'));}
+function rebuildNavigation(){const nav=$('sideNav');if(!nav)return;nav.innerHTML=`<div class="nav-caption">${appLanguage==='en'?'YOUR WORKSPACE':'فضای شخصی'}</div>`;const items=appLanguage==='en'?[['today','☀️','Today'],['habits','🌱','Habits'],['month','🗓️','Monthly'],['week','📅','Week'],['matrix','🎯','Priorities'],['focus','⏱️','Focus'],['goals','🏆','Goals'],['countdown','🎉','Countdown'],['notes','📝','Notes'],['stats','📊','Reports'],['settings','⚙️','Settings']]:[['today','☀️','امروز'],['habits','🌱','عادت‌ها'],['month','🗓️','نمای ماهانه'],['week','📅','هفته'],['matrix','🎯','اولویت‌ها'],['focus','⏱️','تمرکز'],['goals','🏆','اهداف'],['countdown','🎉','شمارش معکوس'],['notes','📝','یادداشت'],['stats','📊','گزارش'],['settings','⚙️','تنظیمات']];items.forEach(([view,icon,label],i)=>{if([3,6,10].includes(i)){const sep=document.createElement('div');sep.className='nav-separator';nav.appendChild(sep)}const b=document.createElement('button');b.className='tab'+(selectedView===view?' active':'');b.dataset.view=view;b.innerHTML=`<span class="nav-icon">${icon}</span><span>${label}</span>`;b.addEventListener('click',()=>showView(view));nav.appendChild(b);});}
+function updateWelcomeText(){const en=appLanguage==='en';$('welcomeTitle').textContent=en?'Welcome to Roshan':'به روشن خوش آمدی';$('welcomeIntro').textContent=en?'Choose your language and display name to get started.':'برای شروع، زبان برنامه و نام نمایشی خودت را انتخاب کن.';$('welcomeLangLabel').textContent=en?'App language':'زبان برنامه';$('welcomeNameLabel').textContent=en?'Your name':'اسم شما';$('welcomeName').placeholder=en?'Your name':'مثلاً ایلیا';$('welcomeStart').textContent=en?'Start using Roshan':'ورود به روشن';$('welcomeFoot').textContent=en?'Your data is stored locally on this device.':'اطلاعاتت فقط روی همین دستگاه ذخیره می‌شود.';}
+function previewWelcomeLanguage(lang){applyLanguage(lang);updateWelcomeText();}
+function finishWelcome(){const name=$('welcomeName').value.trim();if(!name){$('welcomeName').focus();return}const lang=$('welcomeLanguage').value;data.profile={name,language:lang,setupComplete:true};data.settings.language=lang;applyLanguage(lang);$('welcomeScreen').hidden=true;persistData();render();}
+function setDisplayName(v){data.profile.name=String(v||'').trim();persistData();updateBrand()}
+function setAppLanguage(v){data.profile.language=v;data.profile.setupComplete=true;data.settings.language=v;applyLanguage(v);persistData();render();}
+
+// Add manually scheduled blocks to the weekly calendar.
+function openPlanModal(dateKey=''){modalType='weeklyPlan';$('modalTitle').textContent=tr('افزودن برنامه هفتگی');const d=dateKey||key(today);$('modalFields').innerHTML=`<div class="field"><label>${tr('عنوان برنامه')}</label><input id="planTitle" maxlength="90" placeholder="${tr('مثلاً کلاس زبان یا باشگاه')}"></div><div class="field"><label>${tr('تاریخ')}</label><input id="planDate" type="date" value="${d}"></div><div class="field"><label>${tr('ساعت شروع')}</label><input id="planStart" type="time"></div><div class="field"><label>${tr('ساعت پایان')}</label><input id="planEnd" type="time"></div><div class="field"><label>${tr('یادداشت (اختیاری)')}</label><textarea id="planNote" placeholder="${tr('جزئیات برنامه')}"></textarea></div>`;$('modalBg').classList.add('show');$('planTitle').focus();}
+function removeWeeklyPlan(id){data.weeklyPlans=data.weeklyPlans.filter(p=>p.id!==id);save()}
+const saveModalBeforeRoshan=saveModal;
+saveModal=function(){if(modalType==='weeklyPlan'){const title=$('planTitle').value.trim();if(!title){$('planTitle').focus();return}const date=$('planDate').value;if(!date){alert(tr('تاریخ را انتخاب کن.'));return}data.weeklyPlans.push({id:'wp'+Date.now(),title,date,start:$('planStart').value,end:$('planEnd').value,note:$('planNote').value});closeModal();save();return;}saveModalBeforeRoshan();};
+
+// Focus alarm: synthesized locally, no audio downloads or network dependency.
+function prepareAlarmAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;window.roshanAudioContext=window.roshanAudioContext||new AC();if(window.roshanAudioContext.state==='suspended')window.roshanAudioContext.resume();return window.roshanAudioContext}catch(e){return null}}
+function playAlarm(){const type=data.settings.alarmSound||'soft';if(type==='none')return;try{const ctx=prepareAlarmAudio();if(!ctx)return;const patterns={soft:[660,880,1046,880],bells:[784,988,1174,988,784],digital:[880,0,880,0,1046],piano:[523,659,784,1046]};const seq=patterns[type]||patterns.soft;let t=ctx.currentTime+0.05;seq.forEach((f,i)=>{if(!f){t+=0.12;return}const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type==='digital'?'square':'sine';osc.frequency.value=f;gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(0.18,t+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,t+0.28);osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+0.30);t+=0.34});}catch(e){console.warn('Alarm playback unavailable',e)}}
+function testAlarm(){prepareAlarmAudio();playAlarm()}
+const startTimerBeforeAudio=startTimer;startTimer=function(){prepareAlarmAudio();startTimerBeforeAudio();}
+function setAlarmSound(v){data.settings.alarmSound=v;saveSettings();}
+
+// Update language-aware task labels and priorities.
+const repeatLabelBefore=repeatLabel;repeatLabel=function(r){if(appLanguage==='en')return ({daily:'Daily',alternate:'Every other day',weekly:'Weekly',once:'One time'})[r]||'Daily';return repeatLabelBefore(r)};
+const priorityLabelBefore=priorityLabel;priorityLabel=function(p){if(appLanguage==='en')return ({p1:'Urgent',p2:'High',p3:'Normal',p4:'Low'})[p]||'Normal';return priorityLabelBefore(p)};
+
+// Localize prompt/alert text while keeping user-entered content intact.
+const nativeAlert=window.alert.bind(window),nativeConfirm=window.confirm.bind(window),nativePrompt=window.prompt.bind(window);
+window.alert=(s)=>nativeAlert(tr(s));window.confirm=(s)=>nativeConfirm(tr(s));window.prompt=(s,v)=>nativePrompt(tr(s),v);
+
+// Wrap rendering so newly-created labels are translated after each data change.
+const rosRenderBase=render;render=function(){rosRenderBase();renderTaskList();renderCountdowns();renderSettings();translateDOM();updateBrand();};
+
+// Automatic note saving: debounce keystrokes to avoid writing on every character.
+let noteSaveTimeout=null;function queueDailyNoteSave(){if(noteSaveTimeout)clearTimeout(noteSaveTimeout);$('noteSaveHint').textContent=tr('در حال ذخیره...');noteSaveTimeout=setTimeout(()=>{data.notes[key(today)]=$('dailyNote').value;persistData();$('noteSaveHint').textContent=tr('ذخیره خودکار فعال است');},450);}
+// Flush any pending changes when the app is closed.
+window.addEventListener('beforeunload',()=>{if(noteSaveTimeout){clearTimeout(noteSaveTimeout);data.notes[key(today)]=$('dailyNote').value;}persistData();});
+
+// Accessible color palettes: all surfaces, controls and tables use the same theme tokens.
+const ROSHAN_THEMES={
+ light:{bg:'#f5f4f1',panel:'#ffffff',ink:'#34343b',muted:'#646875',line:'#e7e4e0',soft:'#f7f5f2',field:'#ffffff',accentSoft:'#f7e8eb',shadow:'0 10px 30px #3028200b'},
+ dark:{bg:'#171a22',panel:'#232833',ink:'#f3f5f8',muted:'#c0c6d0',line:'#414957',soft:'#2c3340',field:'#2a303b',accentSoft:'#45303a',shadow:'0 10px 30px #0005'},
+ rose:{bg:'#fbf1f0',panel:'#fffafa',ink:'#49393d',muted:'#765d63',line:'#eddcdd',soft:'#fff1f1',field:'#fffefe',accentSoft:'#f8e1e5',shadow:'0 10px 30px #51353a12'},
+ lavender:{bg:'#f3f0fa',panel:'#fffefe',ink:'#393448',muted:'#6d6680',line:'#e4def0',soft:'#f7f4fc',field:'#fff',accentSoft:'#ece5f8',shadow:'0 10px 30px #372c5112'},
+ ocean:{bg:'#eef5f8',panel:'#ffffff',ink:'#2e414c',muted:'#5d7480',line:'#d8e5eb',soft:'#f1f8fb',field:'#fff',accentSoft:'#e1eff6',shadow:'0 10px 30px #1f465812'},
+ sage:{bg:'#f0f5ef',panel:'#ffffff',ink:'#344438',muted:'#627867',line:'#dce6da',soft:'#f4f8f2',field:'#fff',accentSoft:'#e3eee1',shadow:'0 10px 30px #314c3512'},
+ midnight:{bg:'#101522',panel:'#1a2233',ink:'#f3f6ff',muted:'#b3bfd7',line:'#303c56',soft:'#232d43',field:'#202a40',accentSoft:'#39273e',shadow:'0 12px 32px #0007'},
+ graphite:{bg:'#191c20',panel:'#262b30',ink:'#f4f6f7',muted:'#b5bdc4',line:'#414950',soft:'#30373e',field:'#2e353c',accentSoft:'#3d3039',shadow:'0 12px 32px #0007'},
+ mint:{bg:'#edf7f3',panel:'#fcfffd',ink:'#28463e',muted:'#55796d',line:'#d7e9e1',soft:'#f1faf6',field:'#fff',accentSoft:'#dcf1e8',shadow:'0 10px 30px #234d3e12'},
+ sand:{bg:'#f6f0e5',panel:'#fffaf0',ink:'#4a4031',muted:'#716047',line:'#e8ddc8',soft:'#f8f1e5',field:'#fffdf8',accentSoft:'#f0e3ce',shadow:'0 10px 30px #59482b12'},
+ highcontrast:{bg:'#000000',panel:'#090909',ink:'#ffffff',muted:'#e0e0e0',line:'#ffffff',soft:'#171717',field:'#090909',accentSoft:'#242424',shadow:'0 0 0 #000'}
+};
+const applySettingsBeforeRoshan=applySettings;
+applySettings=function(){
+ const s=data.settings||{},t=ROSHAN_THEMES[s.theme]||ROSHAN_THEMES.light;
+ document.body.dataset.theme=s.theme||'light';
+ const vars={'--bg':t.bg,'--panel':t.panel,'--ink':t.ink,'--muted':t.muted,'--line':t.line,'--soft':t.soft,'--field-bg':t.field,'--field-ink':t.ink,'--table-cell':t.soft,'--table-head':t.panel,'--calendar-cell':t.soft,'--accent-soft':t.accentSoft,'--shadow':t.shadow,'--accent':s.accent||'#d77b91','--done-bg':`color-mix(in srgb, ${s.accent||'#d77b91'} 24%, ${t.panel})`};
+ Object.entries(vars).forEach(([k,v])=>document.body.style.setProperty(k,v));
+ document.body.style.colorScheme=['dark','midnight','graphite','highcontrast'].includes(s.theme)?'dark':'light';
+ document.body.classList.toggle('large-font',s.fontSize==='large');document.body.classList.toggle('small-font',s.fontSize==='small');
+ document.body.classList.toggle('compact',s.density==='compact');document.body.classList.toggle('slim-nav',s.sidebar==='slim');
+};
+Object.assign(I18N,{
+ 'ترکیب کارهای تکمیل‌شده و عادت‌های ثبت‌شده':'Completed tasks and checked habits',
+ 'برای ثبت انجام هر عادت، مربع همان روز را علامت بزن.':'Tick the date cell to mark a habit complete.',
+ 'چرخه تمرکز و استراحت به سبک پومودورو':'Pomodoro-style focus and break cycles',
+ 'یادداشت به‌صورت خودکار ذخیره می‌شود.':'Notes are saved automatically.',
+ 'مرور هفتگی نیز به‌صورت خودکار ذخیره می‌شود.':'Weekly reflection is saved automatically.',
+ 'ظاهر و رفتار پلنر را مطابق سلیقه‌ات تغییر بده.':'Personalize the look and behavior of your planner.',
+ 'این هفته چه چیزی خوب پیش رفت و هفته بعد چه چیزی را بهتر می‌کنی؟':'What went well this week, and what will you improve next week?',
+ 'ذخیره مرور هفتگی':'Save weekly reflection',
+ 'قرار نیست همه‌چیز رو یک‌روزه تغییر بدی. فقط امروز رو کمی بهتر از دیروز بساز.':'You do not need to change everything in one day. Make today a little better than yesterday.',
+ 'لازم نیست هر روز عالی باشی.':'You do not have to be perfect every day.',
+ 'کارهای هر روز و موعدهای پیش رو':'Tasks and upcoming plans for each day',
+ 'نمودار پیشرفت هفتگی 📈':'Weekly progress chart 📈',
+ 'میانگین':'Average','مهم، غیرفوری':'Important, not urgent','فوری و مهم':'Urgent and important','فوری، کم‌اهمیت':'Urgent, less important','نه فوری نه مهم':'Neither urgent nor important',
+ 'کاری در این بخش نیست.':'No items in this section.','هنوز هدفی ثبت نکردی. اولین هدفت رو اضافه کن.':'You have not added a goal yet. Add your first goal.',
+ 'هنوز عادتی اضافه نکردی.':'You have not added a habit yet.','برای شروع، اولین عادتت رو اضافه کن.':'Add your first habit to get started.',
+ 'هنوز کاری در آرشیو نیست.':'There are no archived tasks yet.','تاریخ را انتخاب کن.':'Choose a date.',
+ 'عنوان برنامه':'Schedule title','مثلاً کلاس زبان یا باشگاه':'For example, language class or gym','تاریخ':'Date','ساعت شروع':'Start time','ساعت پایان':'End time','یادداشت (اختیاری)':'Note (optional)','جزئیات برنامه':'Schedule details','افزودن برنامه هفتگی':'Add weekly schedule',
+ 'در حال ذخیره...':'Saving...','برنامه شخصی تو':'Your personal planner','اطلاعات به‌صورت خودکار در پوشه داده‌های اختصاصی برنامه روی همین دستگاه ذخیره می‌شوند. هنگام حذف برنامه، اطلاعات شخصی کاربر به‌صورت پیش‌فرض باقی می‌ماند.':'Your information is saved automatically in the app data folder on this device. Your personal data is preserved by default when you uninstall the app.','از کارها و عادت‌ها':'Tasks and habits','روز دارای ثبت':'Days with check-ins','روزهای پیگیری':'Tracked days','نام نمایشی':'Display name',
+ 'افزودن':'Add','ذخیره':'Save','انصراف':'Cancel','عنوان کار':'Task title','تکرار':'Repeat','موعد انجام':'Due date','ساعت (اختیاری)':'Time (optional)','مدت تخمینی (دقیقه)':'Estimated duration (minutes)','پروژه / دسته‌بندی':'Project / category','جزئیات یا لینک مرتبط...':'Details or related link...',
+ 'امروز چه چیزی در ذهنت می‌گذرد؟':'What is on your mind today?','عنوان مناسبت یا اتفاق چیست؟':'What is the event called?','تاریخ میلادی با قالب YYYY-MM-DD (مثلاً 2027-01-01)':'Date in YYYY-MM-DD format (e.g. 2027-01-01)',
+ 'تاریخ معتبر نیست.':'Invalid date.','قالب تاریخ معتبر نیست.':'The date format is not valid.','این هدف حذف شود؟':'Delete this goal?','این مناسبت حذف شود؟':'Delete this event?','یادداشت ذخیره شد.':'Note saved.',
+ 'به روشن خوش آمدی':'Welcome to Roshan','برای شروع، زبان برنامه و نام نمایشی خودت را انتخاب کن.':'Choose your language and display name to get started.',
+ 'ورود به روشن':'Start using Roshan','اطلاعاتت فقط روی همین دستگاه ذخیره می‌شود.':'Your data is stored locally on this device.',
+ 'روشان · برنامه‌ریز شخصی آفلاین 🌷':'Roshan · Offline Personal Planner 🌷',
+ 'ترجیحا':'Preferably','روشن':'Light','تاریک':'Dark','رزگلد':'Rose gold','یاسی':'Lavender','اقیانوسی':'Ocean','سبز ملایم':'Soft green','نیمه‌شب':'Midnight','گرافیتی':'Graphite','نعنایی':'Mint','شنی':'Sand','کنتراست بالا':'High contrast',
+ 'پیشرفت این ماه':'This month’s progress','مجموع ثبت عادت‌ها':'Total habit check-ins','حال و هوای امروزت':'How are you feeling today?','قدم‌های کوچیک هم مهمن':'Small steps matter',
+ 'عالی‌ام':'Great','آرومم':'Calm','خسته‌ام':'Tired','خوبم':'Good','یادآوری کوچولو 💌':'A little reminder 💌','هنوز شروع نکردی؛ اولین تیک رو بزن 🌷':'You have not started yet. Mark your first check-in 🌷',
+ 'آفرین! یک جلسه تمرکز کامل شد. وقت استراحت کوتاهه.':'Great work! Focus session complete. Time for a short break.','استراحت تموم شد؛ آماده یک جلسه تمرکز دیگه‌ای؟':'Break is over. Ready for another focus session?',
+ '＋ برنامه دستی':'＋ Manual schedule','＋ کار جدید':'＋ New task','＋ افزودن':'＋ Add','یادداشت به‌صورت خودکار ذخیره می‌شود.':'Your note is saved automatically.'
+});
+Object.assign(I18N,{
+ '● ذخیره خودکار فعال است':'● Saved automatically',
+ 'کارها':'Tasks','عادت':'Habit','● کارها':'● Tasks','● عادت‌ها':'● Habits',
+ '۵ دقیقه':'5 minutes','۱۵ دقیقه':'15 minutes','۲۵ دقیقه':'25 minutes','۳۰ دقیقه':'30 minutes',
+ '۴۵ دقیقه':'45 minutes','۵۰ دقیقه':'50 minutes','۱ ساعت':'1 hour','۲ ساعت':'2 hours',
+ 'خوب و پرانرژی':'Good and energized','کمی خسته‌ام':'A little tired','حالم عالیه':'Feeling great',
+ 'پیشرفت هفتگی':'Weekly progress','مجموع ثبت عادت‌ها':'Total habit check-ins',
+ 'روز دارای ثبت':'Days with check-ins','مناسبت جدید':'New event','حذف':'Delete',
+ 'درحال ذخیره...':'Saving...','نام کاربر':'User name','روز':'Day','هفته':'Week','تیک‌خورده':'Checked','ذخیره خودکار فعال است':'Saved automatically'
+});
+let weeklySaveTimeout=null;
+function queueWeeklyReviewSave(){if(weeklySaveTimeout)clearTimeout(weeklySaveTimeout);weeklySaveTimeout=setTimeout(()=>{const r=currentWeekRange();data.weeklyReviews[key(r.start)]=$('weeklyReflection').value;persistData();},500);}
+if($('weeklyReflection'))$('weeklyReflection').setAttribute('oninput','queueWeeklyReviewSave()');
+const openModalBeforeRoshan=openModal;
+openModal=function(type){openModalBeforeRoshan(type);translateDOM($('modalBg'));};
+const saveBeforeNoteFlush=save;
+save=function(){if(noteSaveTimeout){clearTimeout(noteSaveTimeout);noteSaveTimeout=null;if($('dailyNote'))data.notes[key(today)]=$('dailyNote').value;}if(weeklySaveTimeout){clearTimeout(weeklySaveTimeout);weeklySaveTimeout=null;if($('weeklyReflection')){const r=currentWeekRange();data.weeklyReviews[key(r.start)]=$('weeklyReflection').value;}}saveBeforeNoteFlush();};
+// App boot and first-run welcome flow.
+appLanguage=data.profile?.language||data.settings?.language||'fa';
+applyLanguage(appLanguage);updateWelcomeText();
+if(!data.profile?.setupComplete||!data.profile?.name){$('welcomeLanguage').value=appLanguage;$('welcomeScreen').hidden=false;}
+else{$('welcomeScreen').hidden=true;}
+updateBrand();render();
+// Make functions available to the inline controls used by this single-page UI.
+Object.assign(window,{openModal,closeModal,saveModal,showView,changeMonth,toggleTask,toggleHabit,toggleHabitKey,setMood,deleteTask,deleteHabit,renderTaskList,openPlanModal,removeWeeklyPlan,addGoal,updateGoal,deleteGoal,saveNote,queueDailyNoteSave,queueWeeklyReviewSave,startTimer,pauseTimer,resetTimer,switchTimerMode,addCountdown,deleteCountdown,saveWeeklyReview,setMood,finishWelcome,previewWelcomeLanguage,setDisplayName,setAppLanguage,setFontSize,setDensity,setSidebarMode,setFocusDuration,setBreakDuration,setAlarmSound,testAlarm,resetAppearance});
+window.today=today;
+
+})().catch(err=>{console.error('Roshan startup failed',err);document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;background:#171923;color:white;display:grid;place-items:center;z-index:9999;padding:30px;text-align:center">Roshan could not start. Please reinstall the application or contact support.</div>');});
+</script>
+</body></html>

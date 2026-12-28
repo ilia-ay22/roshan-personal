@@ -1,0 +1,10 @@
+{
+  "identifier": "default",
+  "description": "Default capability for Roshan desktop window",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default"
+  ]
+}
