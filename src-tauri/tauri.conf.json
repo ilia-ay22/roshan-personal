@@ -47,8 +47,7 @@
           "English"
         ],
         "compression": "lzma",
-        "startMenuFolder": "Roshan",
-        "createDesktopShortcut": true
+        "startMenuFolder": "Roshan"
       },
       "webviewInstallMode": {
         "type": "offlineInstaller"
